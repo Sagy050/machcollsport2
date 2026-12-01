@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdsRouteImport } from './routes/ads'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as ReportRouteImport } from './routes/report'
 import { Route as StaffRouteImport } from './routes/staff'
@@ -18,6 +19,11 @@ import { Route as ApiSplatRouteImport } from './routes/api/$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdsRoute = AdsRouteImport.update({
+  id: '/ads',
+  path: '/ads',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HealthzRoute = HealthzRouteImport.update({
@@ -43,6 +49,7 @@ const ApiSplatRoute = ApiSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ads': typeof AdsRoute
   '/healthz': typeof HealthzRoute
   '/report': typeof ReportRoute
   '/staff': typeof StaffRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ads': typeof AdsRoute
   '/healthz': typeof HealthzRoute
   '/report': typeof ReportRoute
   '/staff': typeof StaffRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ads': typeof AdsRoute
   '/healthz': typeof HealthzRoute
   '/report': typeof ReportRoute
   '/staff': typeof StaffRoute
@@ -65,14 +74,15 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/healthz' | '/report' | '/staff' | '/api/$'
+  fullPaths: '/' | '/ads' | '/healthz' | '/report' | '/staff' | '/api/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/healthz' | '/report' | '/staff' | '/api/$'
-  id: '__root__' | '/' | '/healthz' | '/report' | '/staff' | '/api/$'
+  to: '/' | '/ads' | '/healthz' | '/report' | '/staff' | '/api/$'
+  id: '__root__' | '/' | '/ads' | '/healthz' | '/report' | '/staff' | '/api/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdsRoute: typeof AdsRoute
   HealthzRoute: typeof HealthzRoute
   ReportRoute: typeof ReportRoute
   StaffRoute: typeof StaffRoute
@@ -86,6 +96,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ads': {
+      id: '/ads'
+      path: '/ads'
+      fullPath: '/ads'
+      preLoaderRoute: typeof AdsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/healthz': {
@@ -121,6 +138,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdsRoute: AdsRoute,
   HealthzRoute: HealthzRoute,
   ReportRoute: ReportRoute,
   StaffRoute: StaffRoute,
