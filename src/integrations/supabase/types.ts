@@ -17,15 +17,16 @@ export type Database = {
       app_settings: {
         Row: {
           key: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -40,6 +41,7 @@ export type Database = {
           level: string | null
           levels: string[]
         }
+        ComputedFields: never
         Insert: {
           bib: string
           created_at: number
@@ -79,6 +81,7 @@ export type Database = {
           user_id: number | null
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           detail?: string
@@ -100,19 +103,20 @@ export type Database = {
       backups: {
         Row: {
           created_at: number
-          data: Json
+          data: NonNullable<Json>
           id: number
           label: string
         }
+        ComputedFields: never
         Insert: {
           created_at: number
-          data: Json
+          data: NonNullable<Json>
           id?: number
           label: string
         }
         Update: {
           created_at?: number
-          data?: Json
+          data?: NonNullable<Json>
           id?: number
           label?: string
         }
@@ -134,6 +138,7 @@ export type Database = {
           updated_at: string
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -173,6 +178,7 @@ export type Database = {
           name: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           color: string
           id?: number
@@ -192,6 +198,7 @@ export type Database = {
           id: number
           v: number
         }
+        ComputedFields: never
         Insert: {
           id: number
           v?: number
@@ -202,11 +209,31 @@ export type Database = {
         }
         Relationships: []
       }
+      machcoll_daily_usage: {
+        Row: {
+          device_key: string
+          usage_day: string
+          used_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          device_key: string
+          usage_day: string
+          used_at?: string
+        }
+        Update: {
+          device_key?: string
+          usage_day?: string
+          used_at?: string
+        }
+        Relationships: []
+      }
       points_scale: {
         Row: {
           points: number
           position: number
         }
+        ComputedFields: never
         Insert: {
           points: number
           position: number
@@ -228,6 +255,7 @@ export type Database = {
           staff_no: number
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -250,6 +278,73 @@ export type Database = {
         }
         Relationships: []
       }
+      relay_members: {
+        Row: {
+          athlete_id: number
+          entry_id: number
+          leg: number
+        }
+        ComputedFields: never
+        Insert: {
+          athlete_id: number
+          entry_id: number
+          leg: number
+        }
+        Update: {
+          athlete_id?: number
+          entry_id?: number
+          leg?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "relay_members_athlete_id_fkey"
+            columns: ["athlete_id"]
+            isOneToOne: false
+            referencedRelation: "athletes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "relay_members_entry_id_fkey"
+            columns: ["entry_id"]
+            isOneToOne: false
+            referencedRelation: "sd_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      relay_splits: {
+        Row: {
+          cumulative_ms: number
+          entry_id: number
+          leg: number
+          updated_at: number
+          updated_by: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          cumulative_ms: number
+          entry_id: number
+          leg: number
+          updated_at: number
+          updated_by?: number | null
+        }
+        Update: {
+          cumulative_ms?: number
+          entry_id?: number
+          leg?: number
+          updated_at?: number
+          updated_by?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "relay_splits_entry_id_fkey"
+            columns: ["entry_id"]
+            isOneToOne: false
+            referencedRelation: "sd_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       results: {
         Row: {
           created_at: string
@@ -262,6 +357,7 @@ export type Database = {
           recorded_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
@@ -308,6 +404,7 @@ export type Database = {
           updated_at: number
           updated_by: number | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id?: number | null
           event_id: number
@@ -362,26 +459,31 @@ export type Database = {
         Row: {
           created_at: number
           gender: string | null
-          heat_starts: Json
+          heat_ends: NonNullable<Json>
+          heat_starts: NonNullable<Json>
           id: number
           kind: string
           level: string
           measure: string
           name: string
+          relay_legs: number
           sched_time: string
           sort: number
           status: string
           updated_at: number
         }
+        ComputedFields: never
         Insert: {
           created_at: number
           gender?: string | null
-          heat_starts?: Json
+          heat_ends?: NonNullable<Json>
+          heat_starts?: NonNullable<Json>
           id?: number
           kind?: string
           level: string
           measure?: string
           name: string
+          relay_legs?: number
           sched_time?: string
           sort?: number
           status?: string
@@ -390,16 +492,37 @@ export type Database = {
         Update: {
           created_at?: number
           gender?: string | null
-          heat_starts?: Json
+          heat_ends?: NonNullable<Json>
+          heat_starts?: NonNullable<Json>
           id?: number
           kind?: string
           level?: string
           measure?: string
           name?: string
+          relay_legs?: number
           sched_time?: string
           sort?: number
           status?: string
           updated_at?: number
+        }
+        Relationships: []
+      }
+      sportsday_admin_bootstrap: {
+        Row: {
+          claim_token: string
+          claimed_at: number
+          id: number
+        }
+        ComputedFields: never
+        Insert: {
+          claim_token: string
+          claimed_at: number
+          id?: number
+        }
+        Update: {
+          claim_token?: string
+          claimed_at?: number
+          id?: number
         }
         Relationships: []
       }
@@ -410,6 +533,7 @@ export type Database = {
           profile_id: string
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at: number
           expires_at: number
@@ -438,6 +562,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -464,10 +589,44 @@ export type Database = {
         }
         Returns: boolean
       }
-      reset_all_results: { Args: never; Returns: undefined }
+      reset_all_results: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       sd_clear_heat_clock: {
         Args: { _event: number; _heat: number; _now: number }
         Returns: undefined
+      }
+      sd_record_relay_split: {
+        Args: {
+          _actor: number
+          _elapsed_ms: number
+          _entry: number
+          _leg: number
+          _now: number
+          _perf_value: number
+          _performance: string
+        }
+        Returns: Json
+      }
+      sd_reset_heat: {
+        Args: {
+          _actor: number
+          _event: number
+          _force: boolean
+          _heat: number
+          _now: number
+        }
+        Returns: Json
+      }
+      sd_set_relay_lineup: {
+        Args: {
+          _actor: number
+          _athlete_ids: number[]
+          _entry: number
+          _now: number
+        }
+        Returns: Json
       }
       sd_start_heat: {
         Args: { _at: number; _event: number; _heat: number; _now: number }
@@ -476,6 +635,10 @@ export type Database = {
       sd_swap_results: {
         Args: { _a: number; _actor: number; _b: number; _now: number }
         Returns: undefined
+      }
+      sd_undo_relay_split: {
+        Args: { _actor: number; _entry: number; _now: number }
+        Returns: Json
       }
       set_user_role: {
         Args: {
