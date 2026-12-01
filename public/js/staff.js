@@ -11,7 +11,7 @@
   var ORDER_ID_SCALE = 2147483648;
 
   var ME = null, ST = null, ATH = null, USERS = null, AUDIT = null, ADS = null, ADS_LOADING = false, ADS_ERROR = null;
-  var UI = { filter: 'live', q: '', heat: {}, last: {}, ahouse: 'all', aq: '', qacat: 'track' };
+  var UI = { filter: 'all', q: '', heat: {}, last: {}, ahouse: 'all', aq: '', qacat: 'track' };
   var PENDING_ROSTER = null, PENDING_FILE = '', PARSING_ROSTER = false, IMPORTING_ROSTER = false, SEEDING_ROSTER = false, ROSTER_SUMMARY = null;
 
   /* ------------------------------------------------------------------ helpers */
@@ -108,7 +108,7 @@
     return api('GET', '/api/staff/state').then(function (s) { ST = s; overlay(); setConn(true); chrome(); if (['home', 'event', 'standings', 'schedule'].indexOf(route().name) > -1) render(); })
       .catch(function (e) { if (e.network) setConn(false); }).then(function () { loading = false; if (again) { again = false; load(); } });
   }
-  function setConn(on) { var c = $('#conn'); if (!c) return; c.className = 'meet-live ' + (on ? 'on' : 'off'); c.lastChild.textContent = on ? 'LIVE MEET' : 'OFFLINE'; }
+  function setConn(on) { var c = $('#conn'); if (!c) return; c.className = 'meet-live ' + (on ? 'on' : 'off'); c.lastChild.textContent = on ? 'Connected' : 'Offline'; }
   var es = null;
   function connect() {
     var Source = window.SDLiveSource || window.EventSource;
@@ -229,7 +229,7 @@
   });
   function start() {
     $('#login').hidden = true; $('#app').hidden = false;
-    var profileName = ME.role === 'admin' ? 'Administrator' : ME.display_name;
+    var profileName = ME.display_name;
     $('#whoami').textContent = profileName;
     $('#profile-role').textContent = ME.role === 'admin' ? 'Admin' : 'Recorder';
     $('#profile-avatar').textContent = String(ME.display_name || profileName).trim().split(/\s+/).slice(0, 2).map(function (part) { return part.charAt(0); }).join('').toUpperCase();
@@ -254,7 +254,7 @@
       ['standings', '<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg>', 'Standings'],
       ['schedule', '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2m4 0h2m-8 3h2"/></svg>', 'Schedule'],
     ];
-    if (isAdmin()) items.push(['setup', '<svg viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 6h4"/></svg>', 'Setup']);
+    if (isAdmin()) items.push(['setup', '<svg viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 6h4"/></svg>', 'Admin']);
     $('#dock-links').innerHTML = items.map(function (t) {
       var on = t[0] === r || (t[0] === 'home' && r === 'event');
       var href = t[0] === 'home' ? '#/' : '#/' + t[0];
@@ -291,12 +291,12 @@
     var board = list.length ? '<div class="events-grid">' + body + '</div>' : empty;
     if (f === 'live' && !q) {
       var upcoming = ST.events.filter(function (e) { return e.status === 'scheduled'; }).sort(scheduleCompare).slice(0, 3);
-      var nextUp = '<aside class="next-up"><div class="next-up-heading"><span class="eyebrow"><span></span> ON DECK</span><h2>Coming up</h2><p>Next on the programme</p></div>' +
+      var nextUp = '<aside class="next-up"><div class="next-up-heading"><h2>Coming up</h2></div>' +
         (upcoming.length ? upcoming.map(function (e) { return '<a class="next-event' + (e.measure === 'time' ? ' no-time' : '') + '" href="#/event/' + e.id + '">' + (e.measure === 'time' ? '' : '<span class="tm">' + esc(scheduleTime(e.time)) + '</span>') + '<span><b>' + esc(e.name) + '</b><small class="next-age">' + esc(label(e)) + '</small></span><span class="next-arrow" aria-hidden="true">›</span></a>'; }).join('') : '<p class="help">No events are waiting in the schedule.</p>') +
-        '<a class="next-all" href="#/schedule">View Complete Programme <span aria-hidden="true">→</span></a></aside>';
+        '<a class="next-all" href="#/schedule">Full schedule <span aria-hidden="true">→</span></a></aside>';
       board = '<div class="home-board"><div class="events-grid">' + (list.length ? body : empty) + '</div>' + nextUp + '</div>';
     }
-    return '<div class="record-toolbar"><div class="filter-tabs" role="group" aria-label="Filter events">' + chip('live', 'Live') + chip('next', 'Up next') + chip('done', 'Done') + chip('all', 'All') + '</div><label class="event-search"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg><input id="evq" type="search" placeholder="Find an event, e.g. 100m girls" value="' + esc(UI.q) + '" aria-label="Find an event"></label></div>' + board;
+    return '<div class="record-toolbar"><div class="filter-tabs" role="group" aria-label="Filter events">' + chip('live', 'Live') + chip('next', 'Up next') + chip('done', 'Done') + chip('all', 'All') + '</div><label class="event-search"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg><input id="evq" type="search" placeholder="Search events" value="' + esc(UI.q) + '" aria-label="Find an event"></label></div>' + board;
   }
 
   function scheduleView() {
@@ -305,7 +305,7 @@
       var action = ev.status === 'scheduled' ? 'Open event' : ev.status === 'live' ? 'Record now' : 'View results';
       return '<article class="schedule-card programme-card' + (ev.measure === 'time' ? ' no-time' : '') + '">' + (ev.measure === 'time' ? '' : '<div class="programme-time"><span>' + esc(scheduleTime(ev.time)) + '</span></div>') + '<div class="schedule-copy"><span class="schedule-kicker">' + (ev.kind === 'relay' ? 'RELAY' : ev.measure === 'distance' ? 'FIELD' : 'TRACK') + ' · ' + esc(label(ev)) + '</span><b>' + esc(ev.name) + '</b><small>' + ev.count + (ev.kind === 'relay' ? ' teams' : ' athletes entered') + '</small></div><div class="programme-status">' + pill(ev.status) + '</div><div class="schedule-actions"><a class="btn sm primary" href="#/event/' + ev.id + '">' + action + '</a>' + (isAdmin() ? '<a class="btn sm" href="#/setup/event/' + ev.id + '">Manage entries</a>' : '') + '</div></article>';
     }).join('');
-    return '<section class="programme-view"><header class="programme-heading"><div><p class="eyebrow"><span></span> LIVE RUNNING ORDER</p><h1>Schedule & Entries</h1><p>Every event, division and entry in one place.</p></div><span class="programme-total"><b>' + ST.events.length + '</b><small>events</small></span></header><div class="programme-list">' + (items || '<div class="empty card">No events scheduled yet.' + (isAdmin() ? ' <a href="#/setup/events">Build the programme</a>' : '') + '</div>') + '</div></section>';
+    return '<section class="programme-view"><header class="programme-heading"><div><h1>Schedule</h1></div><span class="programme-total"><b>' + ST.events.length + '</b><small>events</small></span></header><div class="programme-list">' + (items || '<div class="empty card">No events scheduled yet.' + (isAdmin() ? ' <a href="#/setup/events">Build the programme</a>' : '') + '</div>') + '</div></section>';
   }
 
   /* ------------------------------------------------------------------ EVENT: the recording screen */
@@ -316,7 +316,7 @@
     var cur = ev.entries.filter(function (e) { return e.heat === heat; }).sort(function (a, b) { return (a.bib || '').localeCompare(b.bib || '', undefined, { numeric: true }) || a.name.localeCompare(b.name); });
     var head = '<div class="ehead"><a class="btn sm" href="#/">‹ Events</a><div class="grow"><h2>' + esc(ev.name) + '</h2><small>' + esc(label(ev)) + ' · ' + ev.finished + ' of ' + ev.count + ' done</small></div>' + pill(ev.status) + '<button class="btn sm" data-act="evmenu" data-id="' + id + '" aria-label="More">⋯</button></div>';
     var heatBar = heats > 1 ? '<div class="heats">' + Array.apply(null, Array(heats)).map(function (_, i) { var n = i + 1, d = ev.entries.filter(function (e) { return e.heat === n && (e.position !== null || e.status !== 'ok'); }).length, t = ev.entries.filter(function (e) { return e.heat === n; }).length; return '<button data-act="heat" data-n="' + n + '" data-id="' + id + '" aria-pressed="' + (n === heat) + '">Heat ' + n + ' · ' + d + '/' + t + '</button>'; }).join('') + '</div>' : '';
-    var instructions = ev.kind === 'relay' ? '<p class="help">Tap each house team as it finishes, then adjust the combined order below if needed.</p>' : timed ? '<p class="help">Tap finishers in order for each heat. After all heats, adjust the combined event order below.</p>' : '<p class="help">Tap an athlete, enter the distance, then Save. Longest wins.</p>';
+    var instructions = '';
     var tiles = cur.length ? '<div class="tiles">' + cur.map(function (e) { return tile(ev, e); }).join('') + '</div>' : '<div class="empty card">No athletes in this ' + (heats > 1 ? 'heat' : 'event') + '.' + (isAdmin() ? ' <a href="#/setup/event/' + id + '">Add athletes</a>' : ' Ask an admin to add them.') + '</div>';
     var placed = ev.entries.filter(function (e) { return e.position !== null; }).sort(function (a, b) { return a.position - b.position; });
     var out = ev.entries.filter(function (e) { return e.status !== 'ok'; });
@@ -325,7 +325,7 @@
       return '<div class="ord house-' + houseKey(h) + '"><span class="p">' + e.position + '</span><span><span class="dot" style="background:' + esc(houseColor(h)) + '"></span><b>' + esc(e.bib) + '</b> ' + esc(shortName(e.name)) + (heats > 1 ? ' <small>H' + e.heat + '</small>' : '') + '</span>' + (timed ? '' : '<span class="t">' + esc(e.performance) + '</span>') + '<span class="btns">' +
         (canSwap && i > 0 ? '<button data-act="swap" data-a="' + e.id + '" data-b="' + placed[i - 1].id + '" aria-label="Move up" title="Swap with the one above">↑</button>' : '') + (canSwap && i < placed.length - 1 ? '<button data-act="swap" data-a="' + e.id + '" data-b="' + placed[i + 1].id + '" aria-label="Move down" title="Swap with the one below">↓</button>' : '') + '<button data-act="entrymenu" data-id="' + e.id + '" aria-label="Options">⋯</button></span></div>';
     }).join('');
-    var order = '<div class="sub">Finishing order</div>' + (placed.length ? '<div class="order">' + rows + '</div>' : '<div class="help">Results appear here as you tap. Use ↑ ↓ to fix the order if two were swapped.</div>') + (out.length ? '<p class="help">Not running: ' + out.map(function (e) { return esc(e.bib + ' ' + shortName(e.name)) + ' (' + e.status.toUpperCase() + ')'; }).join(', ') + '</p>' : '');
+    var order = '<div class="sub">Finishing order</div>' + (placed.length ? '<div class="order">' + rows + '</div>' : '<div class="help">No results yet.</div>') + (out.length ? '<p class="help">Not running: ' + out.map(function (e) { return esc(e.bib + ' ' + shortName(e.name)) + ' (' + e.status.toUpperCase() + ')'; }).join(', ') + '</p>' : '');
     var dock = locked ? '<div class="dock"><span class="bad">This event is finalised. Ask an admin to reopen it.</span></div>' : '<div class="dock"><button class="btn" data-act="undo" data-id="' + id + '">↶ Undo last</button>' + (ev.status === 'completed' || ev.status === 'final' ? '<button class="btn" data-act="reopen" data-id="' + id + '">Reopen event</button>' : '<button class="btn primary" data-act="finish" data-id="' + id + '">Finish event ✓</button>') + '</div>';
     return head + heatBar + instructions + tiles + order + dock;
   }
@@ -356,7 +356,7 @@
   function keypad(e, ev, then) {
     var val = '';
     var title = (ev.kind === 'relay' ? houseOf(e.house_id).name : e.bib + ' ' + shortName(e.name));
-    modal(title, '<div class="keyout" id="ko">0</div><div class="help" style="text-align:center">' + esc(ev.name) + ' · metres</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '.', 0, '⌫'].map(function (k) { return '<button type="button" data-k="' + k + '">' + k + '</button>'; }).join('') + '</div><p class="help">Keyboard: numbers, . or , · Backspace to delete · Enter to save</p><div class="row"><button class="btn primary big grow" data-save>Save</button></div>', function (d) {
+    modal(title, '<div class="keyout" id="ko">0</div><div class="help" style="text-align:center">' + esc(ev.name) + ' · metres</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '.', 0, '⌫'].map(function (k) { return '<button type="button" data-k="' + k + '">' + k + '</button>'; }).join('') + '</div><div class="row"><button class="btn primary big grow" data-save>Save</button></div>', function (d) {
       var out = $('#ko', d), show = function () { out.textContent = val || '0'; };
       var press = function (k) {
         if (k === '⌫' || k === 'Backspace') val = val.slice(0, -1);
@@ -432,30 +432,19 @@
   function setupView(r) {
     var tab = r.a || 'athletes', current = tab === 'event' ? 'events' : tab;
     var sections = [
-      { key: 'athletes', n: '01', title: 'Athlete roster', note: ATH ? ATH.length + ' on the list' : 'People & houses' },
-      { key: 'events', n: '02', title: 'Events & entries', note: ST.events.length + ' scheduled' },
-      { key: 'team', n: '03', title: 'Staff team', note: 'Accounts & access' },
-      { key: 'day', n: '04', title: 'Meet settings', note: 'Scoring & results' },
-      { key: 'ads', n: '05', title: 'Manage Ads', note: ADS ? ADS.length + ' listings' : 'Club marketplace' },
-      { key: 'activity', n: '06', title: 'Activity log', note: 'Devices & staff actions' }
+      { key: 'athletes', title: 'Athletes', icon: '<circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m3-17a3 3 0 0 1 0 6m3 11v-3a6 6 0 0 0-3-5"/>' },
+      { key: 'events', title: 'Events', icon: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 11h18"/>' },
+      { key: 'team', title: 'Staff', icon: '<path d="m12 3 8 4v6c0 5-8 8-8 8s-8-3-8-8V7l8-4Z"/><path d="m8 12 3 3 5-6"/>' },
+      { key: 'day', title: 'Settings', icon: '<path d="M4 3v18M12 3v18M20 3v18M1 8h6m2 8h6m2-9h6"/>' },
+      { key: 'ads', title: 'Ads', icon: '<path d="m3 11 16-7v16L3 14v-3Zm4 4 2 6h3l-2-5"/>' },
+      { key: 'activity', title: 'Activity', icon: '<path d="M3 12h4l3-8 4 16 3-8h4"/>' }
     ];
-    var titles = { athletes: 'Athlete roster', events: 'Event programme', event: 'Event control', team: 'Officials', day: 'Scoring & results', ads: 'Manage Ads', activity: 'Activity log' };
-    var descriptions = {
-      athletes: 'Import the school roster once, then place athletes into events from one list.',
-      events: 'Choose disciplines and divisions, then generate a live-ready programme from the roster.',
-      event: 'Manage house teams, entries and heats for this event.',
-      team: 'Add recorders and give each official the access they need.',
-      day: 'Set house points, meet details and final-results controls.',
-      ads: 'Create and manage the club listings shown on the public marketplace.',
-      activity: 'Trace every staff change and sign-in to the device, user and time it came from.'
-    };
-    var nav = '<nav class="setup-rail" aria-label="Meet setup">' + sections.map(function (s) {
-      var active = s.key === current;
-      return '<a class="setup-step' + (active ? ' active' : '') + '" href="#/setup/' + s.key + '"' + (active ? ' aria-current="step"' : '') + '><span class="step-n">' + s.n + '</span><span class="step-copy"><b>' + s.title + '</b><small>' + s.note + '</small></span><span class="step-arrow" aria-hidden="true">↗</span></a>';
-    }).join('') + '<div class="rail-note"><span class="rail-dot"></span><span><b>One meet. One live picture.</b><small>Changes show up across the event screens as you work.</small></span></div></nav>';
+    var nav = '<nav class="setup-rail" aria-label="Admin sections">' + sections.map(function (section) {
+      var active = section.key === current;
+      return '<a class="setup-step' + (active ? ' active' : '') + '" href="#/setup/' + section.key + '"' + (active ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + section.icon + '</svg><span>' + section.title + '</span></a>';
+    }).join('') + '</nav>';
     var content = tab === 'events' ? eventsSetup() : tab === 'event' ? eventManage(+r.b) : tab === 'team' ? teamSetup() : tab === 'day' ? daySetup() : tab === 'ads' ? adsSetup() : tab === 'activity' ? activitySetup() : athletesSetup();
-    var scheduled = ST.events.filter(function (e) { return e.status === 'scheduled'; }).length;
-    return '<div class="setup-shell setup-command-center"><header class="setup-intro"><div class="intro-copy"><p class="eyebrow"><span></span> SPORTS DAY 2026 · COMMAND CENTER</p><h1>' + titles[tab] + '</h1><p>' + descriptions[tab] + '</p></div><div class="setup-stats"><span><i></i><b>' + scheduled + '</b><small>Scheduled</small></span><span><i></i><b>' + (ATH ? ATH.length : '–') + '</b><small>Athletes</small></span><span><i></i><b>' + ST.houses.length + '</b><small>Houses</small></span></div></header><div class="setup-grid">' + nav + '<div class="setup-content">' + content + '</div></div></div>';
+    return '<div class="setup-shell setup-command-center"><header class="setup-intro"><h1>Admin</h1><a class="btn sm" href="/report" target="_blank" rel="noopener">Report ↗</a></header><div class="setup-grid">' + nav + '<div class="setup-content">' + content + '</div></div></div>';
   }
   function setupAfter(r) {
     var tab = r.a || 'athletes';
@@ -506,13 +495,13 @@
   /* --- 1. athletes --- */
   function athletesSetup() {
     var fileDetails = PENDING_ROSTER ? '<div class="file-preview"><div><b>' + esc(PENDING_FILE) + '</b><small>' + PENDING_ROSTER.length + ' athlete rows detected · ' + PENDING_ROSTER.filter(function (row) { return row.events; }).length + ' with event requests</small></div><div class="file-preview-actions"><button class="btn sm" data-act="cancelimport">Remove file</button><button class="btn primary sm" data-act="import"' + (IMPORTING_ROSTER ? ' disabled' : '') + '>' + (IMPORTING_ROSTER ? 'Importing…' : 'Import ' + PENDING_ROSTER.length + ' athletes') + '</button></div><ul>' + PENDING_ROSTER.slice(0, 4).map(function (row) { return '<li>' + esc(row.full_name || 'Name missing') + ' · ' + esc(row.house || 'House missing') + ' · ' + esc(row.level || 'Age group missing') + '</li>'; }).join('') + (PENDING_ROSTER.length > 4 ? '<li>and ' + (PENDING_ROSTER.length - 4) + ' more…</li>' : '') + '</ul></div>' : '';
-    var upload = '<section class="roster-upload card"><div class="dropzone-wrap"><label class="dropzone" id="roster-dropzone" for="csvfile" tabindex="0"><span class="upload-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4h14v-4"></path></svg></span><span class="upload-title"><b>' + (PARSING_ROSTER ? 'Reading your roster…' : 'Drop your roster here or browse files') + '</b><small>Excel workbook or delimited text · up to 8 MB</small></span><span class="file-types">XLSX <i>·</i> XLS <i>·</i> CSV <i>·</i> TXT</span><input type="file" id="csvfile" accept=".xlsx,.xls,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/plain" aria-label="Choose an Excel or CSV roster"' + (PARSING_ROSTER ? ' disabled' : '') + '></label><div class="column-hint"><b>Columns we recognize</b><span>Name</span><span>House</span><span>Age Groups</span><span>Gender</span><span>Events <small>optional</small></span></div></div><div class="roster-upload-copy"><p class="eyebrow">ROSTER INTAKE</p><h2>Bring your team in.</h2><p>We read the first worksheet, match column headings, and prepare category-ready athletes. An athlete can belong to multiple age groups; separate them with semicolons. Relay entries are created by house, so no runner lineups are needed.</p><a class="template-link" href="/api/athletes/template.xlsx">Download sample Excel template <span aria-hidden="true">↓</span></a></div></section>' + fileDetails;
+    var upload = '<section class="roster-upload card"><div class="dropzone-wrap"><label class="dropzone" id="roster-dropzone" for="csvfile" tabindex="0"><span class="upload-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4h14v-4"></path></svg></span><span class="upload-title"><b>' + (PARSING_ROSTER ? 'Reading your roster…' : 'Upload roster') + '</b><small>Excel, CSV or text · max 8 MB</small></span><span class="file-types">XLSX <i>·</i> XLS <i>·</i> CSV <i>·</i> TXT</span><input type="file" id="csvfile" accept=".xlsx,.xls,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/plain" aria-label="Choose an Excel or CSV roster"' + (PARSING_ROSTER ? ' disabled' : '') + '></label><div class="column-hint"><b>Columns we recognize</b><span>Name</span><span>House</span><span>Age Groups</span><span>Gender</span><span>Events <small>optional</small></span></div></div><div class="roster-upload-copy"><a class="template-link" href="/api/athletes/template.xlsx">Sample roster <span aria-hidden="true">↓</span></a></div></section>' + fileDetails;
     if (!ATH) return upload + '<div class="empty">Loading the roster…</div>';
 
     var scheduled = ST.events.filter(function (ev) { return ev.status === 'scheduled'; }).length;
-    var quick = '<div class="quick-add-strip"><span><b>Adding one athlete?</b><small>Keep the roster tidy with a single quick entry.</small></span><button class="btn sm" data-act="quickadd">+ Quick add athlete</button></div>';
+    var quick = '<div class="quick-add-strip"><button class="btn sm" data-act="quickadd">+ Add athlete</button></div>';
     var seedIcon = '<svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 8h7l-6 12 1-9H5l8-11Z"/></svg>';
-    var seed = '<section class="auto-seed-card"><div><p class="eyebrow">CATEGORY SEEDING</p><h2>Fill the programme in one pass</h2><p>Every scheduled event is matched to athletes by age group and gender. Existing entries are left alone.</p></div><button class="btn primary seed-button" data-act="seedall"' + (!ATH.length || !scheduled || SEEDING_ROSTER ? ' disabled' : '') + '>' + seedIcon + (SEEDING_ROSTER ? 'Seeding events…' : 'Auto-Seed All Events by Category') + '</button></section>';
+    var seed = '<section class="auto-seed-card"><div><h2>Event entries</h2></div><button class="btn primary seed-button" data-act="seedall"' + (!ATH.length || !scheduled || SEEDING_ROSTER ? ' disabled' : '') + '>' + seedIcon + (SEEDING_ROSTER ? 'Seeding events…' : 'Auto-fill events') + '</button></section>';
     var notice = '';
     if (ROSTER_SUMMARY) {
       var summaryText = ROSTER_SUMMARY.athletes + ' athletes loaded · ' + ROSTER_SUMMARY.events + ' events seeded · ' + ROSTER_SUMMARY.entries + ' total entries created';
@@ -531,8 +520,8 @@
       var photo = a.photo_url ? '<img class="athlete-photo-thumb" src="' + esc(a.photo_url) + '" alt="Photo of ' + esc(a.full_name) + '" loading="lazy">' : '<span class="athlete-photo-placeholder">No photo</span>';
       return '<tr class="roster-row"><td><b class="roster-bib">' + esc(a.bib) + '</b></td><td><b class="roster-name">' + esc(a.full_name) + '</b></td><td><span class="dot" style="background:' + esc(houseColor(h)) + '"></span>' + esc(h.name) + '</td><td>' + esc(athleteLevels(a).join(', ') || '–') + '</td><td>' + (a.gender === 'F' ? 'Girl' : a.gender === 'M' ? 'Boy' : '–') + '</td><td><span class="entry-count">' + eventCount + ' event' + (eventCount === 1 ? '' : 's') + ' entered</span><small class="entry-events">' + eventList + '</small><button class="btn sm" data-act="editevents" data-id="' + a.id + '">Edit events</button></td><td class="athlete-photo-cell">' + photo + '<span class="photo-status">' + esc(photoStatus) + '</span><button class="btn sm" data-act="editphoto" data-id="' + a.id + '">' + (a.has_photo ? 'Photo & consent' : 'Add photo') + '</button></td><td><div class="roster-actions"><button class="btn sm" data-act="editath" data-id="' + a.id + '">Edit</button><button class="btn sm danger" data-act="deleteath" data-id="' + a.id + '">Remove</button></div></td></tr>';
     }).join('');
-    var roster = '<section class="roster-table-card card"><div class="roster-table-heading"><div><p class="eyebrow">ATHLETE DIRECTORY</p><h2>Roster <span>' + ATH.length + '</span></h2></div><div class="roster-table-actions"><a class="btn sm" href="/api/athletes.csv">Export Roster CSV</a><button class="btn sm danger" data-act="clearroster"' + (!ATH.length ? ' disabled' : '') + '>Clear Roster</button></div></div><div class="roster-filters"><label class="roster-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg><input id="aq" type="search" placeholder="Search athlete or bib..." value="' + esc(UI.aq) + '" aria-label="Search athlete or bib"></label>' + chips + '</div><div class="tw roster-table-wrap"><table><thead><tr><th>Bib</th><th>Name</th><th>House</th><th>Age group</th><th>Gender</th><th>Events entered</th><th>Athlete photo</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>' + (rows || '<tr><td colspan="8" class="empty">No athletes match this view. Add a roster or change the search/filter.</td></tr>') + '</tbody></table></div>' + (list.length > 400 ? '<p class="help">Showing the first 400. Use search to narrow down.</p>' : '') + '</section>';
-    return upload + quick + seed + notice + roster;
+    var roster = '<section class="roster-table-card card"><div class="roster-table-heading"><div><h2>Roster <span>' + ATH.length + '</span></h2></div><div class="roster-table-actions"><a class="btn sm" href="/api/athletes.csv">Export CSV</a><button class="btn sm danger" data-act="clearroster"' + (!ATH.length ? ' disabled' : '') + '>Clear roster</button></div></div><div class="roster-filters"><label class="roster-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg><input id="aq" type="search" placeholder="Search athlete or bib..." value="' + esc(UI.aq) + '" aria-label="Search athlete or bib"></label>' + chips + '</div><div class="tw roster-table-wrap"><table><thead><tr><th>Bib</th><th>Name</th><th>House</th><th>Age group</th><th>Gender</th><th>Events entered</th><th>Athlete photo</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>' + (rows || '<tr><td colspan="8" class="empty">No athletes found.</td></tr>') + '</tbody></table></div>' + (list.length > 400 ? '<p class="help">Showing the first 400. Use search to narrow down.</p>' : '') + '</section>';
+    return '<div class="roster-tools">' + quick + '<details class="admin-disclosure"' + (!ATH.length ? ' open' : '') + '><summary>Import roster</summary>' + upload + '</details></div>' + notice + roster + '<details class="admin-disclosure"><summary>Auto-fill event entries</summary>' + seed + '</details>';
   }
   function parseRosterFile(file) {
     if (!/\.(xlsx|xls|csv|txt)$/i.test(file.name)) return toast('Choose an .xlsx, .xls, .csv or .txt file', 'e');
@@ -707,7 +696,7 @@
       return '<div class="athlete-event-option athlete-relay-option" data-search="' + esc((ev.name + ' ' + division).toLowerCase()) + '"><span><b>' + esc(ev.name) + '</b><small>' + esc(division + ' · House team') + '</small></span><a href="#/setup/event/' + ev.id + '" data-close>Manage relay</a></div>';
     }).join('');
     modal('Events for ' + a.full_name,
-      '<form id="athlete-events-form"><p class="help">Choose from the full schedule. New assignments must match age group and gender. Existing assignments can be removed; recorded results must be cleared first. Relay entries are managed by house, not by athlete.</p><label class="athlete-event-search">Find an event<input name="event_search" type="search" placeholder="Search event or division"></label><div class="athlete-event-list">' +
+      '<form id="athlete-events-form"><label class="athlete-event-search">Find an event<input name="event_search" type="search" placeholder="Search event or division"></label><div class="athlete-event-list">' +
       (options || '<p class="help">No individual events are scheduled.</p>') + relayEvents + '</div><div class="row"><button class="btn primary grow" type="submit">Save event list</button><button type="button" class="btn" data-close>Cancel</button></div></form>',
       function (d) {
         var form = $('#athlete-events-form', d);
@@ -800,7 +789,7 @@
       var photo = ad.image_url ? '<img class="admin-ad-photo" src="' + esc(ad.image_url) + '" alt="" loading="lazy">' : '<span class="admin-ad-photo admin-ad-photo-empty">No image</span>';
       return '<article class="admin-ad-row">' + photo + '<div class="admin-ad-copy"><span class="eyebrow">' + esc(ad.club_name) + '</span><h3>' + esc(ad.title) + '</h3><small>' + esc(ad.representative_name) + ' · ' + esc(ad.phone) + '</small></div><span class="admin-ad-status ' + (ad.is_active ? 'active' : '') + '">' + (ad.is_active ? 'Visible' : 'Hidden') + '</span><div class="admin-ad-actions"><button class="btn sm" data-act="editad" data-id="' + ad.id + '">Edit</button><button class="btn sm" data-act="togglead" data-id="' + ad.id + '">' + (ad.is_active ? 'Hide' : 'Show') + '</button><button class="btn sm danger" data-act="deletead" data-id="' + ad.id + '">Delete</button></div></article>';
     }).join('');
-    return '<section class="ads-admin card"><header class="ads-admin-heading"><div><p class="eyebrow">PUBLIC MARKETPLACE</p><h2>Club ads</h2><p class="help">Only visible ads appear on the public Ads page. Newly created ads are hidden until approved.</p></div><button class="btn primary" data-act="newad">+ Create ad</button></header>' +
+    return '<section class="ads-admin card"><header class="ads-admin-heading"><div><h2>Club ads</h2><p class="help">New ads stay hidden until approved.</p></div><button class="btn primary" data-act="newad">+ Create ad</button></header>' +
       (rows ? '<div class="admin-ad-list">' + rows + '</div>' : '<div class="empty">No ads yet. Create the first club listing.</div>') + '</section>';
   }
   function editAd(id) {
@@ -854,16 +843,16 @@
     var tabs = ['track', 'field', 'relays'].map(function (key) { return '<button class="category-tab" type="button" data-act="qacat" data-k="' + key + '" aria-pressed="' + (UI.qacat === key) + '">' + categoryNames[key] + '<small>' + categoryCounts[key] + ' selected</small></button>'; }).join('');
     var selected = allNames.filter(function (s) { return !!QA.names[s[0]]; }).length;
     var levels = LEVELS.filter(function (l) { return QA.levels[l]; }).length, genders = Object.keys(QA.genders).filter(function (g) { return QA.genders[g]; }).length;
-    var quick = '<div class="card command-card"><div class="command-heading"><div><p class="eyebrow">PROGRAMME BUILDER</p><h2>Create events</h2><p>Pick disciplines and divisions. Eligible athletes can be entered automatically.</p></div><span class="selection-summary"><b>' + selected + '</b><small>event types selected</small></span></div>' +
+    var quick = '<div class="card command-card"><div class="command-heading"><div><h2>Create events</h2></div><span class="selection-summary"><b>' + selected + '</b><small>selected</small></span></div>' +
       '<div class="category-tabs" role="tablist" aria-label="Event category">' + tabs + '</div><div class="event-choice-grid">' + (names || '<p class="empty">No events in this category yet.</p>') + '</div>' +
-      '<div class="custom-event-row"><input id="cname" placeholder="Add a custom event, e.g. 300m hurdles" aria-label="Custom event name"><select id="ctype" aria-label="Custom event type"><option value="time">Track · finish order</option><option value="distance">Field · distance</option></select><button class="btn sm" data-act="addcustom">Add event type</button></div>' +
+      '<div class="custom-event-row"><input id="cname" placeholder="Custom event name" aria-label="Custom event name"><select id="ctype" aria-label="Custom event type"><option value="time">Track · finish order</option><option value="distance">Field · distance</option></select><button class="btn sm" data-act="addcustom">Add</button></div>' +
       '<div class="division-grid"><section><p class="micro-label">AGE GROUPS</p><div class="selection-row">' + LEVELS.map(function (l) { return option('level:' + l, l, !!QA.levels[l]); }).join('') + '</div></section><section><p class="micro-label">DIVISIONS</p><div class="selection-row">' + option('gender:F', 'Girls', !!QA.genders.F) + option('gender:M', 'Boys', !!QA.genders.M) + option('gender:Mixed', 'Mixed', !!QA.genders.Mixed) + '</div></section></div>' +
-      '<div class="autofill-toggle">' + option('fill', 'Auto-enter eligible athletes; create relay teams by house', QA.fill) + '<small>Mixed divisions include all genders in the selected age group.</small></div>' +
-      '<div class="batch-dock"><span><b>' + selected + ' event types</b><small>' + levels + ' age groups · ' + genders + ' divisions</small></span><button class="btn primary big" data-act="createevents"' + (selected && levels ? '' : ' disabled') + '>Generate selected events <span aria-hidden="true">→</span></button></div></div>';
+      '<div class="autofill-toggle">' + option('fill', 'Auto-fill entries', QA.fill) + '</div>' +
+      '<div class="batch-dock"><span><b>' + selected + ' event types</b><small>' + levels + ' age groups · ' + genders + ' divisions</small></span><button class="btn primary big" data-act="createevents"' + (selected && levels ? '' : ' disabled') + '>Create events <span aria-hidden="true">→</span></button></div></div>';
     var list = ST.events.slice().sort(scheduleCompare).map(function (e) {
       return '<article class="schedule-card' + (e.measure === 'time' ? ' no-time' : '') + '">' + (e.measure === 'time' ? '' : '<label class="schedule-time"><span>START</span><input type="time" value="' + esc(e.time) + '" data-change="evtime" data-id="' + e.id + '" aria-label="Start time for ' + esc(e.name) + '"></label>') + '<div class="schedule-copy"><span class="schedule-kicker">' + (e.kind === 'relay' ? 'RELAY' : e.measure === 'distance' ? 'FIELD' : 'TRACK') + ' · ' + esc(label(e)) + '</span><b>' + esc(e.name) + '</b><small>' + e.count + (e.kind === 'relay' ? ' teams' : ' athletes') + ' · ' + (e.measure === 'time' ? 'finish order' : 'distance') + '</small></div><div class="schedule-actions"><a class="btn sm" href="#/setup/event/' + e.id + '">Manage <span aria-hidden="true">→</span></a><button class="btn sm icon-btn" data-act="evmenu" data-id="' + e.id + '" aria-label="More actions for ' + esc(e.name) + '">⋯</button></div></article>';
     }).join('');
-    return quick + '<div class="card schedule-panel"><div class="schedule-heading"><div><p class="eyebrow">LIVE RUNNING ORDER</p><h2>Event schedule <span>' + ST.events.length + '</span></h2></div><small>Field start times appear here; track events follow recorded finish order.</small></div><div class="schedule-list">' + (list || '<div class="empty">No events yet.</div>') + '</div></div>';
+    return '<details class="admin-disclosure"' + (!ST.events.length ? ' open' : '') + '><summary>Add events</summary>' + quick + '</details><div class="card schedule-panel"><div class="schedule-heading"><div><h2>Event schedule <span>' + ST.events.length + '</span></h2></div></div><div class="schedule-list">' + (list || '<div class="empty">No events yet.</div>') + '</div></div>';
   }
   function createEvents() {
     var items = STD.concat(QA.custom).filter(function (s) { return QA.names[s[0]]; }).map(function (s) { return { name: s[0], kind: s[1] === 'relay' ? 'relay' : 'individual', measure: s[1] === 'distance' ? 'distance' : 'time' }; });
@@ -883,9 +872,9 @@
       return '<tr><td><b>' + esc(e.bib || '–') + '</b></td><td>' + esc(e.name) + '</td><td><span class="dot" style="background:' + esc(houseColor(h)) + '"></span>' + esc(h.name) + '</td><td style="width:90px"><select data-change="entryheat" data-id="' + e.id + '" aria-label="Heat for ' + esc(e.name) + '">' + Array.apply(null, Array(Math.max(heats, 1) + 1)).map(function (_, i) { return '<option' + (e.heat === i + 1 ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('') + '</select></td><td class="num"><button class="btn sm" data-act="removeentry" data-id="' + e.id + '">Remove</button></td></tr>';
     }).join('');
     return '<div class="ehead"><a class="btn sm" href="#/setup/events">‹ Events</a><div class="grow"><h2>' + esc(ev.name) + '</h2><small>' + esc(label(ev)) + ' · ' + (ev.measure === 'time' ? 'finish order' : 'distance') + ' · ' + ev.count + (relay ? ' teams' : ' athletes') + (heats > 1 ? ' · ' + heats + ' heats' : '') + '</small></div>' + pill(ev.status) + '</div>' +
-      '<div class="card"><div class="row">' + (relay ? '<button class="btn primary" data-act="addall" data-id="' + id + '">Add houses</button>' : '<button class="btn primary" data-act="addathletes" data-id="' + id + '">Add athletes…</button><button class="btn" data-act="addall" data-id="' + id + '">Add everyone who fits</button>') + '<button class="btn" data-act="editevent" data-id="' + id + '">Edit details</button><button class="btn danger" data-act="delevent" data-id="' + id + '">Delete event</button></div>' +
-      (relay ? '' : '<div class="row" style="margin-top:12px"><label style="max-width:230px">Split into heats of about<input id="hsize" type="number" min="2" max="30" value="8"></label><button class="btn" data-act="makeheats" data-id="' + id + '" style="margin-top:18px">Make heats</button></div><p class="help">Heats mix the houses so every heat is fair. Staff record each heat’s finish order, then adjust the combined order.</p>') + '</div>' +
-      (relay ? '<div class="card"><h3>House teams</h3><p class="help">Relay entries are one team per house. No runner lineups or individual relay athlete eligibility are required.</p><div class="tw"><table><thead><tr><th>House</th><th>Entry</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="3" class="empty">No house teams yet. Use Add houses above.</td></tr>') + '</tbody></table></div></div>' :
+      '<div class="card"><div class="row">' + (relay ? '<button class="btn primary" data-act="addall" data-id="' + id + '">Add houses</button>' : '<button class="btn primary" data-act="addathletes" data-id="' + id + '">Add athletes…</button><button class="btn" data-act="addall" data-id="' + id + '">Auto-fill</button>') + '<button class="btn" data-act="editevent" data-id="' + id + '">Edit details</button><button class="btn danger" data-act="delevent" data-id="' + id + '">Delete event</button></div>' +
+      (relay ? '' : '<div class="row" style="margin-top:12px"><label style="max-width:230px">Athletes per heat<input id="hsize" type="number" min="2" max="30" value="8"></label><button class="btn" data-act="makeheats" data-id="' + id + '" style="margin-top:18px">Make heats</button></div>') + '</div>' +
+      (relay ? '<div class="card"><h3>House teams</h3><div class="tw"><table><thead><tr><th>House</th><th>Entry</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="3" class="empty">No house teams yet. Use Add houses above.</td></tr>') + '</tbody></table></div></div>' :
         '<div class="card"><h3>Athletes in this event</h3><div class="tw"><table><thead><tr><th>Bib</th><th>Name</th><th>House</th><th>Heat</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="5" class="empty">Nobody yet. Add athletes above.</td></tr>') + '</tbody></table></div></div>');
   }
   function addAthletesDialog(id) {
@@ -934,10 +923,10 @@
 
   /* --- 3. team --- */
   function teamSetup() {
-    var form = '<div class="card"><h2>Add a recorder</h2><p class="help">One account per official, so you can see who recorded what. Share the password in person.</p><form id="adduser" class="formrow"><label>Name<input name="display_name" required placeholder="Mr Mokoena" autocomplete="off"></label><label>Username<input name="username" required placeholder="mokoena" autocapitalize="none" autocomplete="off"></label><label>Password (8+ characters)<input name="password" required minlength="8" autocomplete="off"></label><label>Role<select name="role"><option value="recorder">Recorder</option><option value="admin">Admin</option></select></label><button class="btn primary">Add</button><button type="button" class="btn" data-act="genpw">Make a password</button></form></div>';
+    var form = '<div class="card"><h2>Add staff member</h2><form id="adduser" class="formrow"><label>Name<input name="display_name" required placeholder="Mr Mokoena" autocomplete="off"></label><label>Username<input name="username" required placeholder="mokoena" autocapitalize="none" autocomplete="off"></label><label>Password (8+ characters)<input name="password" required minlength="8" autocomplete="off"></label><label>Role<select name="role"><option value="recorder">Recorder</option><option value="admin">Admin</option></select></label><button class="btn primary">Add</button><button type="button" class="btn" data-act="genpw">Generate password</button></form></div>';
     if (!USERS) return form + '<div class="empty">Loading…</div>';
     var rows = USERS.map(function (u) { return '<tr><td><b>' + esc(u.display_name) + '</b><br><small>' + esc(u.username) + '</small></td><td>' + (u.role === 'admin' ? 'Admin' : 'Recorder') + (u.active ? '' : ' <span class="bad">(disabled)</span>') + '</td><td class="num"><button class="btn sm" data-act="userpw" data-id="' + u.id + '">Password</button> <button class="btn sm" data-act="usertoggle" data-id="' + u.id + '">' + (u.active ? 'Disable' : 'Enable') + '</button> <button class="btn sm danger" data-act="userdel" data-id="' + u.id + '">Delete</button></td></tr>'; }).join('');
-    return form + '<div class="card"><h3>People (' + USERS.length + ')</h3><div class="tw"><table><tbody>' + rows + '</tbody></table></div></div>';
+    return '<details class="admin-disclosure"><summary>Add staff member</summary>' + form + '</details><div class="card"><h3>Staff (' + USERS.length + ')</h3><div class="tw"><table><tbody>' + rows + '</tbody></table></div></div>';
   }
 
   /* --- 4. the day --- */
@@ -946,11 +935,11 @@
     var settings = '<div class="card"><h2>Day settings</h2><form id="setf" class="formrow"><label>Title<input name="title" value="' + esc(s.title) + '"></label><label>Venue<input name="venue" value="' + esc(s.venue) + '"></label><label>Date<input name="date" type="date" value="' + esc(s.date) + '"></label><label>Start<input name="start" type="time" value="' + esc(s.start) + '"></label>' +
       '<label>Points for 1st, 2nd, 3rd…<input name="points" value="' + esc(sc.points.join(', ')) + '"></label><label>Points for everyone after<input name="rest" type="number" min="0" max="100" value="' + sc.rest + '"></label>' +
       '<label>Names on the public page<select name="nameDisplay"><option value="full"' + (s.nameDisplay === 'full' ? ' selected' : '') + '>Full names</option><option value="initial"' + (s.nameDisplay === 'initial' ? ' selected' : '') + '>First name and initial</option></select></label><button class="btn primary">Save settings</button></form>' +
-      '<p class="help">Changing the points re-scores every event straight away. DNS, DNF and DQ always score 0.</p><div class="palette-lock"><b>House identity palette</b><div class="palette-swatches">' + ST.houses.map(function (h) { return '<span class="house-' + houseKey(h) + '"><i></i>' + esc(h.name) + '</span>'; }).join('') + '</div><small>These broadcast colors stay consistent across staff, live standings and reports.</small></div></div>';
+      '<p class="help">Changing the points re-scores every event straight away. DNS, DNF and DQ always score 0.</p></div>';
     var fin = '<div class="card"><h2>' + (s.finalised ? 'The day is finalised' : 'Finish the day') + '</h2><p class="help">' + (s.finalised ? 'Results are locked for recorders. The printable report shows FINAL.' : 'When every event is done, finalise the day. Recorders can no longer change results; you still can.') + '</p><div class="row">' + (s.finalised ? '<button class="btn" data-act="reopenday">Reopen the day</button>' : '<button class="btn primary" data-act="finaliseday">Finalise the day</button>') + '<a class="btn" href="/report" target="_blank" rel="noopener">Printable report</a><a class="btn" href="/api/export/results.csv">All results (CSV)</a><a class="btn" href="/api/admin/backup">Download a backup</a></div></div>';
     var danger = '<div class="card"><h3>Start again</h3><p class="help">A safety copy is saved automatically before anything is deleted.</p><div class="row"><button class="btn" data-act="reset" data-scope="results">Clear all results (keep athletes and events)</button><button class="btn danger" data-act="reset" data-scope="all">Delete everything</button></div></div>';
     var log = '<div class="card"><h3>Recent activity</h3>' + (AUDIT ? '<div class="tw"><table><tbody>' + AUDIT.map(function (a) { return '<tr><td style="white-space:nowrap"><small>' + new Date(a.ts).toLocaleTimeString() + '</small></td><td>' + esc(a.username || '–') + '</td><td>' + esc(a.action) + '</td><td><small>' + esc(auditDetail(a)) + '</small></td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">Loading…</div>') + '</div>';
-    return settings + fin + danger + log;
+    return settings + '<details class="admin-disclosure"><summary>Reports & finalisation</summary>' + fin + '</details><details class="admin-disclosure danger-disclosure"><summary>Reset data</summary>' + danger + '</details>';
   }
   function activitySetup() {
     if (!AUDIT) return '<div class="empty card">Loading activity…</div>';
@@ -1153,31 +1142,8 @@
   document.addEventListener('click', function (event) {
     if (profileMenu.open && !profileMenu.contains(event.target)) profileMenu.open = false;
   });
-  var quickNav = $('#quick-nav'), quickNavTrigger = $('#quick-nav-trigger'), dockLinks = $('#dock-links');
-  var quickNavOpen = false, quickNavPinned = false;
-  function setQuickNavOpen(open) {
-    quickNavOpen = open;
-    dockLinks.hidden = !open;
-    quickNav.classList.toggle('open', open);
-    quickNavTrigger.setAttribute('aria-expanded', String(open));
-    quickNavTrigger.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-  }
-  quickNavTrigger.addEventListener('click', function () {
-    quickNavPinned = !quickNavPinned;
-    setQuickNavOpen(quickNavPinned);
-  });
-  quickNav.addEventListener('mouseenter', function () {
-    if (!quickNavPinned) setQuickNavOpen(true);
-  });
-  quickNav.addEventListener('mouseleave', function () {
-    if (!quickNavPinned) setQuickNavOpen(false);
-  });
-  dockLinks.addEventListener('click', function (event) {
-    if (event.target.closest('a')) { quickNavPinned = false; setQuickNavOpen(false); }
-  });
-  document.addEventListener('click', function (event) {
-    if (quickNavOpen && !quickNav.contains(event.target)) { quickNavPinned = false; setQuickNavOpen(false); }
-  });
+  $('#quick-nav-trigger').hidden = true;
+  $('#dock-links').hidden = false;
 
   /* ------------------------------------------------------------------ go */
   api('GET', '/api/me').then(function (r) { if (r.user) { ME = r.user; start(); } else showLogin(); }, function () { showLogin(); });

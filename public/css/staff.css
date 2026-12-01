@@ -2780,3 +2780,141 @@ button:not(.btn) { min-height: 40px; font-size: 14px; }
 @media (max-width: 520px) {
   .athlete-photo-thumb,.athlete-photo-placeholder { width: 88px; height: 88px; }
 }
+
+/* Simple staff workspace: the public daylight palette is the authority. */
+:root {
+  --page: #f8fafc;
+  --page-strong: #ffffff;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-soft: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-ink: #ffffff;
+  --danger-soft: #fef2f2;
+  --danger-ink: #b91c1c;
+  --focus-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+  --card-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 4%, transparent);
+  font-family: "Figtree", system-ui, sans-serif;
+  font-size: 16px;
+}
+body, #app { background: var(--page); color: var(--ink); font: 400 16px/1.5 "Figtree", system-ui, sans-serif; }
+body * { font-family: "Figtree", system-ui, sans-serif; letter-spacing: 0 !important; }
+h1, h2, h3 { color: var(--ink); }
+.brand b, .profile-label b { font-family: "Figtree", system-ui, sans-serif !important; }
+.btn { border-radius: 8px; background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.danger { border-radius: 8px; color: var(--danger-ink); background: var(--danger-soft); }
+.btn.big { font-size: 16px; }
+input, select, textarea { border-radius: 8px; background: var(--surface); color: var(--ink); border-color: var(--line); }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: var(--focus-shadow); }
+a, .template-link { color: var(--accent); }
+small, .help, .mute { color: var(--muted); }
+.top { padding: 12px 24px; background: var(--surface); box-shadow: none; }
+.top-inner { gap: 16px; }
+.brand { flex-wrap: nowrap; }
+.brand-copy { min-width: 0; }
+.brand b { font-size: 16px; }
+.brand small, .profile-label small, .profile-status { display: none; }
+.hchips { display: none; }
+.meet-live { background: var(--accent-soft); color: var(--accent); border: 0; }
+.meet-live i { background: var(--accent); box-shadow: none; }
+.profile-menu summary, .public-link { border-radius: 8px; box-shadow: none; }
+.profile-menu .profile-avatar { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-soft); box-shadow: none; }
+.public-link-icon { color: var(--accent); }
+.quick-nav { position: sticky; top: 66px; bottom: auto; left: auto; z-index: 35; display: block; width: 100%; background: var(--surface); border-bottom: 1px solid var(--line); }
+.quick-nav-trigger { display: none; }
+.quick-nav-menu { position: static; display: flex; width: min(1280px, 100%); flex-direction: row; gap: 8px; margin: 0 auto; padding: 8px 24px; border: 0; border-radius: 0; background: var(--surface); box-shadow: none; transform: none; opacity: 1; }
+.quick-nav-link { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; gap: 8px; border-radius: 8px; color: var(--muted); }
+.quick-nav-link[aria-current=page] { border-color: transparent; background: var(--accent-soft); color: var(--accent); }
+.dock-icon { display: inline-flex; width: 20px; height: 20px; }
+.dock-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+#view { background: transparent; padding-top: 24px; padding-bottom: 100px; }
+.setup-command-center .setup-intro { display: flex; justify-content: space-between; align-items: center; margin: 0 0 20px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.setup-command-center .setup-intro h1 { font-size: 40px; }
+.setup-command-center .setup-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 0 0 16px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+.setup-command-center .setup-step { display: flex; justify-content: center; min-height: 46px; padding: 8px 12px; gap: 8px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.setup-command-center .setup-step.active { background: var(--accent-soft); border-color: transparent; color: var(--accent); box-shadow: none; }
+.setup-step svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.setup-content { gap: 20px; }
+.setup-content > .card, .admin-disclosure > .card { margin: 0; padding: 16px 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+.setup-content .card h2::before { display: none; }
+.admin-disclosure { min-width: 0; border-bottom: 1px solid var(--line); }
+.admin-disclosure > summary { display: flex; align-items: center; justify-content: space-between; min-height: 50px; gap: 12px; padding: 12px 0; color: var(--ink); font-weight: 650; cursor: pointer; list-style: none; }
+.admin-disclosure > summary::-webkit-details-marker { display: none; }
+.admin-disclosure > summary::after { content: "+"; color: var(--accent); font-size: 22px; font-weight: 400; }
+.admin-disclosure[open] > summary::after { content: "−"; }
+.danger-disclosure > summary { color: var(--danger-ink); }
+.roster-tools { display: grid; gap: 8px; }
+.quick-add-strip { justify-content: flex-end; min-height: 0 !important; padding: 0 !important; border: 0; background: transparent; box-shadow: none; }
+.setup-command-center .roster-upload { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; padding: 12px 0 20px; border: 0; background: transparent; box-shadow: none; }
+.dropzone-wrap { flex: 1; min-width: min(100%, 260px); }
+.setup-command-center .dropzone { min-height: 120px; padding: 20px; border-radius: 8px; background: var(--surface); }
+.setup-command-center .upload-title b { font: 650 16px/1.4 "Figtree", system-ui, sans-serif !important; text-transform: none; }
+.file-types { display: none; }
+.column-hint { flex-wrap: wrap; }
+.setup-command-center .roster-upload-copy { padding: 0; background: transparent; border: 0; }
+.template-link { border-radius: 8px; }
+.setup-command-center .auto-seed-card { border: 0; border-radius: 0; padding: 12px 0; background: transparent; box-shadow: none; }
+.roster-table-heading, .setup-command-center .roster-table-heading { padding: 0 0 16px; }
+.roster-table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.roster-table-actions { flex-wrap: wrap; }
+.roster-filters { padding: 0 0 16px !important; }
+.athlete-photo-thumb, .athlete-photo-placeholder { width: 44px; height: 44px; border-radius: 8px; }
+.athlete-photo-cell { min-width: 120px; }
+.setup-command-center .roster-table-wrap td { padding: 12px; }
+.roster-table-wrap small { font-size: 12px !important; }
+.entry-count { background: transparent; padding: 0; border: 0; }
+.command-heading { margin-bottom: 16px; }
+.command-heading h2 { font-size: 26px; }
+.batch-dock { margin: 16px 0 0; border-radius: 8px; background: var(--surface); border-color: var(--line); box-shadow: var(--card-shadow); }
+.batch-dock b { color: var(--ink); }
+.batch-dock small { color: var(--muted); }
+.category-tabs, .selection-chip { border-radius: 8px; }
+.category-tab[aria-pressed=true], .selection-chip.on { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); box-shadow: none; }
+.selection-chip.on .selection-check { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.schedule-panel .schedule-card { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+.filter-tabs, .event-search { border-radius: 8px; }
+.filter-tabs button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); border-color: transparent; box-shadow: none; }
+.evc { min-height: 200px; border-radius: 8px; }
+.evc.live { background: var(--surface); border-color: var(--accent); box-shadow: var(--card-shadow); }
+.evc-main b { font-size: 30px !important; }
+.event-action { border-radius: 8px; background: var(--accent); color: var(--accent-ink); }
+.next-up { border-radius: 8px; }
+.house-card, .leaderboard-podium .house-card, .top-athletes { border-radius: 8px; }
+#login:not([hidden]) { display: grid; grid-template-columns: minmax(0, 420px); justify-content: center; width: 100%; min-height: 100svh; padding: 24px; }
+body:has(#login:not([hidden])) { display: block; background: var(--page); }
+.logincard { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+.login-heading { display: grid; gap: 12px; margin-bottom: 16px; }
+.login-heading img { object-fit: contain; }
+.login-heading h1 { font-size: 36px; }
+.login-heading h2 { font: 600 20px/1.4 "Figtree", system-ui, sans-serif !important; text-transform: none; color: var(--muted); }
+.login-help a { color: var(--accent); }
+@media (max-width: 760px) {
+  .top { min-height: 64px; padding: 10px 16px; }
+  .top-inner { flex-wrap: nowrap; }
+  .meet-live, .profile-label, .brand .brand-copy small { display: none; }
+  .header-actions { flex: none; }
+  .brand b { max-width: 160px; white-space: normal; font-size: 14px; }
+  .quick-nav { top: 64px; }
+  .quick-nav-menu { padding: 6px 12px; gap: 4px; }
+  .quick-nav-link { flex: 1; gap: 6px; padding: 8px 6px; font-size: 13px; }
+  .setup-command-center .setup-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .setup-command-center .setup-step { min-height: 44px; padding: 8px; }
+  .setup-command-center .setup-intro h1 { font-size: 34px; }
+  .setup-command-center .roster-upload { display: block; }
+  .setup-command-center .roster-upload-copy { margin-top: 12px; }
+  .batch-dock { flex-wrap: wrap; }
+  .batch-dock .btn { min-width: 0; width: 100%; }
+  .custom-event-row { grid-template-columns: minmax(0, 1fr); }
+  .division-grid { grid-template-columns: minmax(0, 1fr); }
+  .command-heading { gap: 8px; }
+  .selection-summary { min-width: 80px; }
+  .dock { flex-wrap: wrap; }
+}
+@media (max-width: 380px) { .quick-nav-link { flex-direction: column; gap: 2px; font-size: 12px; } .brand b { max-width: 120px; } }

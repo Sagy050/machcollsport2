@@ -125,7 +125,7 @@ export async function sessionUser(request: Request): Promise<SessionUser | null>
     display_name: p.display_name || p.username!,
     role,
     token: h,
-    device_id: deviceId,
+    ...(deviceId ? { device_id: deviceId } : {}),
     device_label: deviceLabel,
     ip,
   };
@@ -171,7 +171,7 @@ export async function login(
     username: p.username!,
     display_name: p.display_name || p.username!,
     role,
-    device_id: deviceId || undefined,
+    ...(deviceId ? { device_id: deviceId } : {}),
     device_label: device,
     ip,
   };

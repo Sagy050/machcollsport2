@@ -68,10 +68,10 @@ describe("computeState age-group awards", () => {
     const state = computeState(raw);
     const staffState = computeState(raw, { staff: true });
 
-    expect(state.events[0]?.entries[0]?.house_id).toBe(1);
-    expect(state.events[0]?.entries[0]?.performance).toBe("");
+    expect(state.events[0]?.entries[0]?.['house_id']).toBe(1);
+    expect(state.events[0]?.entries[0]?.['performance']).toBe("");
     expect(state.events[0]?.time).toBe("");
-    expect(staffState.events[0]?.entries[0]?.recordOrder).toBe(10);
+    expect(staffState.events[0]?.entries[0]?.['recordOrder']).toBe(10);
     expect(state.standings.find((house) => house.house_id === 1)?.points).toBeGreaterThan(0);
     expect(state.standings.find((house) => house.house_id === 2)?.points).toBe(0);
   });
@@ -145,8 +145,8 @@ describe("computeState age-group awards", () => {
     };
 
     const relayEntry = computeState(raw).events[0]?.entries[0];
-    expect(relayEntry?.house_id).toBe(2);
-    expect(relayEntry?.relayMembers).toEqual([]);
+    expect(relayEntry?.['house_id']).toBe(2);
+    expect(relayEntry?.['relayMembers']).toEqual([]);
   });
 
   it("counts an athlete in every division where they have an entry", () => {
@@ -268,15 +268,15 @@ describe("computeState age-group awards", () => {
     };
 
     const privateState = computeState(raw);
-    expect(privateState.events[0]?.entries[0]?.photoUrl).toBeUndefined();
-    expect(privateState.awards.topAthletes[0]?.photoUrl).toBeNull();
+    expect(privateState.events[0]?.entries[0]?.['photoUrl']).toBeUndefined();
+    expect(privateState.awards.topAthletes[0]?.['photoUrl']).toBeNull();
 
     const publicState = computeState({
       ...raw,
       athletes: raw.athletes.map((athlete) => ({ ...athlete, photo_url: "https://images.example/signed-photo" })),
     });
-    expect(publicState.events[0]?.entries[0]?.photoUrl).toBe("https://images.example/signed-photo");
-    expect(publicState.awards.topAthletes[0]?.photoUrl).toBe("https://images.example/signed-photo");
-    expect(publicState.awards.bestPerHouse[0]?.athlete?.photoUrl).toBe("https://images.example/signed-photo");
+    expect(publicState.events[0]?.entries[0]?.['photoUrl']).toBe("https://images.example/signed-photo");
+    expect(publicState.awards.topAthletes[0]?.['photoUrl']).toBe("https://images.example/signed-photo");
+    expect(publicState.awards.bestPerHouse[0]?.athlete?.['photoUrl']).toBe("https://images.example/signed-photo");
   });
 });

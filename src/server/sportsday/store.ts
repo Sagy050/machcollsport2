@@ -98,9 +98,9 @@ export async function audit(
   } else if (typeof detail === "string" && detail) {
     auditDetail = { value: detail };
   }
-  if (actor?.device_id) auditDetail.device_id = actor.device_id;
-  if (actor?.device_label) auditDetail.device = actor.device_label;
-  if (actor?.ip) auditDetail.ip = actor.ip;
+  if (actor?.device_id) auditDetail['device_id'] = actor.device_id;
+  if (actor?.device_label) auditDetail['device'] = actor.device_label;
+  if (actor?.ip) auditDetail['ip'] = actor.ip;
   await db()
     .from("audit")
     .insert({

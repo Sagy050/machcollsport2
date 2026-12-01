@@ -259,7 +259,7 @@ export function machcollFaqAnswer(question: unknown, state: PublicChatState): st
     let lowerPlacePoints = 0;
     for (const entry of houseEntries) {
       if (entry.position && entry.position >= 1 && entry.position <= 8) {
-        positions[entry.position - 1]++;
+        positions[entry.position - 1] = (positions[entry.position - 1] ?? 0) + 1;
         if (entry.position >= 4) {
           lowerPlacePoints += entry.points || 0;
         }
@@ -269,16 +269,16 @@ export function machcollFaqAnswer(question: unknown, state: PublicChatState): st
       state.standings.find((item) => item.house_id === house.id) ||
       ({ points: 0, gold: 0, silver: 0, bronze: 0, rank: 0 } as (typeof state.standings)[number]);
     const medalPoints =
-      positions[0] * (state.settings.scheme.points[0] || 0) +
-      positions[1] * (state.settings.scheme.points[1] || 0) +
-      positions[2] * (state.settings.scheme.points[2] || 0);
+      (positions[0] ?? 0) * (state.settings.scheme.points[0] || 0) +
+      (positions[1] ?? 0) * (state.settings.scheme.points[1] || 0) +
+      (positions[2] ?? 0) * (state.settings.scheme.points[2] || 0);
     return {
       id: house.id,
       name: house.name,
       points: standing.points,
-      gold: positions[0],
-      silver: positions[1],
-      bronze: positions[2],
+      gold: positions[0] ?? 0,
+      silver: positions[1] ?? 0,
+      bronze: positions[2] ?? 0,
       lowerPlacePoints,
       medalPoints,
     };
@@ -393,7 +393,7 @@ export function machcollFaqAnswer(question: unknown, state: PublicChatState): st
   for (const event of state.events) {
     for (const entry of event.entries || []) {
       if (entry.house_id === hawks.house_id && entry.position && entry.position >= 1 && entry.position <= 8) {
-        positionTotals[entry.position - 1]++;
+        positionTotals[entry.position - 1] = (positionTotals[entry.position - 1] ?? 0) + 1;
       }
     }
 

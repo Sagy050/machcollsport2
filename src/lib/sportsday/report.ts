@@ -185,7 +185,7 @@ export function computeState(raw: RawData, { staff = false, version = 0 }: { sta
       relayMembers: [],
       relaySplits: event?.measure === "time" ? [] : relaySplitsByEntry.get(e.id) || [],
     };
-    if (e.position === 1 && a?.photo_url) out.photoUrl = a.photo_url;
+    if (e.position === 1 && a?.photo_url) out['photoUrl'] = a.photo_url;
     if (staff)
       Object.assign(out, {
         by: e.by_name || null,
