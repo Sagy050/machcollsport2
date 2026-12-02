@@ -264,6 +264,11 @@
   function render() {
     if (!ME || !ST) return;
     var r = route(), y = window.scrollY, html;
+    var disclosureState = {};
+    $$('.admin-disclosure', $('#view')).forEach(function (details) {
+      var summary = details.querySelector('summary');
+      if (summary) disclosureState[summary.textContent] = details.open;
+    });
     chrome();
     if (r.name === 'event') html = eventView(+r.a);
     else if (r.name === 'standings') html = standingsView();
@@ -271,6 +276,10 @@
     else if (r.name === 'setup' && isAdmin()) html = setupView(r);
     else html = homeView();
     $('#view').innerHTML = html; window.scrollTo(0, y);
+    $$('.admin-disclosure', $('#view')).forEach(function (details) {
+      var summary = details.querySelector('summary');
+      if (summary && Object.prototype.hasOwnProperty.call(disclosureState, summary.textContent)) details.open = disclosureState[summary.textContent];
+    });
     if (r.name === 'setup' && isAdmin()) setupAfter(r);
   }
 

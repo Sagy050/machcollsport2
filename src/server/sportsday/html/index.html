@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Machabeng College Inter-House Sports Day 2026</title>
 <meta name="description" content="Live scores, standings and results for the Machabeng College Inter-House Sports Day.">
+<meta property="og:title" content="Machabeng College Sports Day Results">
+<meta property="og:description" content="House standings, event results and athlete awards from Machabeng College.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f8fafc">
 <link rel="icon" href="/img/crest.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +33,7 @@
       <div class="pill"><i></i><span id="lpill">20 November 2026 · Maseru, Lesotho</span></div>
       <h1><span>Inter-House</span><span>Sports Day</span></h1>
       <div class="hs" id="lhs"></div>
-      <p>Live scores and results for Machabeng College. Registration opens at 7:45 AM; the first event starts at 8:00 AM.</p>
+      <p>House standings, results and awards for Machabeng College.</p>
       <div class="count landing-count" id="landing-count" aria-label="Countdown to Sports Day">
         <div id="ld">0<small>days</small></div>
         <div id="lh">0<small>hours</small></div>
@@ -46,7 +50,7 @@
     <div class="copy">
       <div class="pill"><i></i><span id="phase">Live now</span></div>
       <h1 id="h1">Live results</h1>
-      <p id="sub">Standings update as recorders enter results from the field.</p>
+      <p id="sub">House standings and event results.</p>
       <div class="count" id="count"><div id="d">0<small>days</small></div><div id="h">0<small>hours</small></div><div id="m">0<small>minutes</small></div><div id="s">0<small>seconds</small></div></div>
     </div>
     <div class="hud" id="hud" aria-live="polite"></div>
@@ -57,7 +61,6 @@
     <h2 id="livetitle">Who’s winning right now?</h2>
     <div id="champ"></div>
     <div class="prog"><div class="bar2"><i id="pg"></i></div><span id="pgt"></span></div>
-    <p class="lead">Every result adds points to a house and the ranking re-sorts on its own. This page is read-only: it only shows what the officials record.</p>
     <div class="board">
       <div class="panel" id="standings" aria-live="polite"></div>
       <div class="panel"><h3 style="font-size:30px;margin-bottom:6px">Latest results</h3><ul class="feed" id="feed"></ul></div>
@@ -65,8 +68,7 @@
   </section>
 
   <section id="events">
-    <h2>Today’s events</h2>
-    <p class="lead">Tap an event to see the full result. Several events can run at the same time.</p>
+    <h2>Events</h2>
     <div class="chips" id="fstatus" role="group" aria-label="Filter by status"></div>
     <div class="chips" id="flevel" role="group" aria-label="Filter by level"></div>
     <div class="panel" style="padding:8px 20px"><div id="evs"></div></div>
@@ -74,7 +76,6 @@
 
   <section id="athletes">
     <h2>Top athletes</h2>
-    <p class="lead">Ranked by points, then golds, silvers and bronzes. Relay points count for the house only.</p>
     <div class="grid" id="ath"></div>
     <div class="sub">Best in each house</div>
     <div class="grid" id="bph"></div>
@@ -84,7 +85,7 @@
   </section>
   <section id="points">
     <h2>How points work</h2>
-    <p class="lead">One clear scale, applied the same way to every event. Relays count the same as individual events. Ties share a position.</p>
+    <p class="lead">Ties share a position. Relay points go to the house only.</p>
     <div class="panel"><table id="ptab"></table></div>
   </section>
 
@@ -101,8 +102,7 @@
   </section>
 
   <section id="signin">
-    <h2>For officials</h2>
-    <p class="lead">Admins and recorders sign in on their own page to enter and edit results. Everything on this site is view-only.</p>
+    <h2>Staff</h2>
     <div class="linkrow"><a class="btn" href="/staff">Staff sign-in</a><a class="btn ghost" href="/report">Printable results</a></div>
   </section>
   <footer>Machabeng College, International School of Lesotho. P. O. Box 1570, Maseru 100, Lesotho. Tel +266 2231 3224.<br>A Computer Science CAS project for Inter-House Sports Day, 20 November 2026.</footer>

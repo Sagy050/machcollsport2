@@ -31,6 +31,8 @@ use the editor.
 
 ## Project rules
 
+- Staff presentation keeps the existing action hooks and API contracts; place optional setup tools in native disclosures and use persistent section navigation, so simplification does not change scoring, recording or permissions.
+
 - Points, standings and awards are computed client-side from `src/lib/scoring.ts` (pure, unit-tested) using the shared points table — so changing the table recalculates every total consistently; never store per-result points.
 - One app-wide realtime subscription (`useRealtimeSync` in `__root.tsx`) invalidates the events/results/points queries — avoid per-page subscriptions to keep connections low.
 - Roles live in `user_roles` (admin/recorder/viewer); write permissions are enforced by RLS and security-definer helpers (`has_role`, `can_record`, `event_is_open`), with UI checks only for display.
