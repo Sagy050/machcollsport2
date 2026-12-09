@@ -32,7 +32,35 @@ table{width:100%;border-collapse:collapse;margin-bottom:6px;background:#fff;bord
 .ev{break-inside:avoid;margin-bottom:16px}.ev small{color:var(--mute);font-weight:400;font-size:14px}
 .athlete-photo{width:104px;height:104px;object-fit:cover;border-radius:18px;vertical-align:middle;margin-right:12px;background:#e2e8f0}
 .big td{font-size:15px}.empty{color:var(--mute)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}@media(max-width:700px){.cols{grid-template-columns:1fr}header.rep h1{font-size:34px}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+@media(max-width:700px){
+  .page{padding:12px 12px 40px}
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .btn{width:100%;min-width:0;padding:6px 8px;font-size:13px}
+  header.rep{flex-direction:column;align-items:flex-start;gap:10px}
+  header.rep>div{min-width:0}
+  header.rep img{width:64px;height:64px}
+  header.rep h1{font-size:28px}
+  header.rep p{font-size:13px;line-height:1.45}
+  .cols{grid-template-columns:1fr}
+  h2{font-size:26px}h3{font-size:18px}
+  table{table-layout:fixed}
+  th,td{padding:8px 5px;font-size:13px;overflow-wrap:break-word}
+  th{font-size:9px;letter-spacing:.05em}
+  td.p{width:28px;font-size:16px}td.n{font-size:13px}
+  .dot{width:8px;height:8px;margin-right:4px}
+  .big th:nth-child(1){width:8%}.big th:nth-child(2){width:28%}.big th:nth-child(3){width:16%}.big th:nth-child(4),.big th:nth-child(5),.big th:nth-child(6){width:16%}
+  .awards th:nth-child(1){width:33%}.awards th:nth-child(2){width:23%}.awards th:nth-child(3){width:15%}.awards th:nth-child(4){width:13%;font-size:8px;white-space:nowrap}.awards th:nth-child(5){width:16%}
+  .awards td:nth-child(2){font-size:12px}
+  .awards td:last-child{font-size:11px;white-space:nowrap}
+  .big td:nth-child(2),.awards td:nth-child(3),.ev td:nth-child(3){white-space:nowrap}
+  .ev{padding:10px 8px}
+  .ev td:last-child{width:32px}
+  .ev table.distance td:nth-child(4){width:48px}
+  .chart-panel{padding:12px 10px}
+  .chart-note{font-size:12px}
+  .athlete-photo{display:block;width:52px;height:52px;border-radius:12px;margin:0 0 6px}
+}
 .chart-panel{margin:12px 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fff,#f8fafc)}
 .chart-panel h3{margin:0 0 10px;font-size:19px}
 .points-chart-svg{display:block;width:100%;height:auto;overflow:visible}

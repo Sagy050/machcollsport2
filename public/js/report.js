@@ -32,7 +32,8 @@
       });
     };
     var chart = function (rows, label) {
-      var width = 760, left = 126, barWidth = 520, rowHeight = 32, height = rows.length * rowHeight + 8;
+      var compact = window.matchMedia('(max-width: 700px)').matches;
+      var width = compact ? 360 : 760, left = compact ? 88 : 126, barWidth = compact ? 210 : 520, rowHeight = 32, height = rows.length * rowHeight + 8;
       var max = Math.max.apply(null, rows.map(function (row) { return row.points; }).concat([1]));
       var ticks = '<line x1="' + left + '" y1="0" x2="' + left + '" y2="' + (height - 4) + '" stroke="#cbd5e1"/>';
       [0.5, 1].forEach(function (portion) {
@@ -75,7 +76,7 @@
     var d = s.settings.date.split('-'), dateTxt = new Date(+d[0], d[1] - 1, +d[2]).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     document.title = 'Results · ' + s.settings.title;
     var awRow = function (a, label) { var h = H(a.house_id), photo = a.photoUrl ? '<img class="athlete-photo" src="' + esc(a.photoUrl) + '" alt="Photo of ' + esc(a.name) + '">' : ''; return '<tr><td>' + photo + dot(h) + '<b>' + esc(a.name) + '</b></td><td>' + esc(label) + '</td><td>' + esc(h.name) + '</td><td class="n"><b>' + a.points + '</b></td><td class="n">' + a.gold + ' / ' + a.silver + ' / ' + a.bronze + '</td></tr>'; };
-    var aw = function (title, rows) { return '<h3>' + title + '</h3><table><thead><tr><th>Athlete</th><th></th><th>House</th><th class="n">Points</th><th class="n">G / S / B</th></tr></thead><tbody>' + (rows || '<tr><td colspan="5" class="empty">No awards yet.</td></tr>') + '</tbody></table>'; };
+    var aw = function (title, rows) { return '<h3>' + title + '</h3><table class="awards"><thead><tr><th>Athlete</th><th></th><th>House</th><th class="n">Points</th><th class="n">G / S / B</th></tr></thead><tbody>' + (rows || '<tr><td colspan="5" class="empty">No awards yet.</td></tr>') + '</tbody></table>'; };
     var A = s.awards;
     doc.innerHTML =
       '<header class="rep"><img src="/img/crest.png" alt=""><div><h1>' + esc(s.settings.title) + '</h1><p>Machabeng College · ' + esc(dateTxt) + (s.settings.venue ? ' · ' + esc(s.settings.venue) : '') + '</p>' + (s.settings.finalised ? '<span class="stamp final">FINAL RESULTS</span>' : '') + '</div></header>' +
@@ -89,7 +90,7 @@
       aw('Age-group champions', A.ageGroups.map(function (a) { return awRow(a, a.label + (a.joint ? ' (joint)' : '')); }).join('')) +
       '<h2>Event results</h2><div class="cols">' + (s.events.map(function (e) {
         var rows = e.entries.map(function (r) { var h = H(r.house_id), photo = r.photoUrl ? '<img class="athlete-photo" src="' + esc(r.photoUrl) + '" alt="Photo of ' + esc(r.name) + '">' : ''; return '<tr><td class="p">' + (r.status !== 'ok' ? r.status.toUpperCase() : r.position === null ? '–' : r.position) + '</td><td>' + photo + esc(r.name) + relayDetails(r) + '</td><td>' + dot(h) + esc(h.name) + '</td>' + (e.measure === 'time' ? '' : '<td>' + esc(r.performance) + '</td>') + '<td class="n">' + r.points + '</td></tr>'; }).join('');
-        return '<div class="ev"><h3>' + esc(e.name) + ' <small>' + esc(e.level) + (e.gender ? ' · ' + (e.gender === 'F' ? 'Girls' : 'Boys') : e.level === 'Mixed' ? '' : ' · Mixed') + (e.kind === 'relay' ? ' · Relay' : '') + ' · ' + esc(e.status) + '</small></h3><div class="event-chart"><span class="chart-label">POINTS BY HOUSE</span>' + chart(housePoints(e), e.name + ' points by house') + '</div>' + (rows ? '<table><tbody>' + rows + '</tbody></table>' : '<p class="empty">No results.</p>') + '</div>';
+        return '<div class="ev"><h3>' + esc(e.name) + ' <small>' + esc(e.level) + (e.gender ? ' · ' + (e.gender === 'F' ? 'Girls' : 'Boys') : e.level === 'Mixed' ? '' : ' · Mixed') + (e.kind === 'relay' ? ' · Relay' : '') + ' · ' + esc(e.status) + '</small></h3><div class="event-chart"><span class="chart-label">POINTS BY HOUSE</span>' + chart(housePoints(e), e.name + ' points by house') + '</div>' + (rows ? '<table class="event-results' + (e.measure === 'time' ? '' : ' distance') + '"><tbody>' + rows + '</tbody></table>' : '<p class="empty">No results.</p>') + '</div>';
       }).join('') || '<p class="empty">No events.</p>') + '</div>' +
       '<h2>Points system</h2><p>' + s.settings.scheme.points.map(function (p, i) { return ord(i + 1) + ' = ' + p; }).join(', ') + ', ' + ord(s.settings.scheme.points.length + 1) + ' and below = ' + s.settings.scheme.rest + '. DNS, DNF and DQ score 0. Relays use the same scale. Equal performances share a position.</p>' +
       '<footer>Generated ' + esc(new Date(s.generatedAt).toLocaleString()) + ' · Machabeng College Computer Science CAS project</footer>';
