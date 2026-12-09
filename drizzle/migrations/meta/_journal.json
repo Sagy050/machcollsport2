@@ -64,6 +64,13 @@
       "when": 1795128961000,
       "tag": "0008_falcons_long_jump_divisions",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796822011749,
+      "tag": "0009_protect_machcoll_daily_usage",
+      "breakpoints": true
     }
   ]
 }
