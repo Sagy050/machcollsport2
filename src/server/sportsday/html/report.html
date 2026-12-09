@@ -44,16 +44,16 @@ table{width:100%;border-collapse:collapse;margin-bottom:6px;background:#fff;bord
 .ev{padding:10px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;margin:0 0 16px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
 footer{margin-top:30px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:10px}
 tbody tr:nth-child(even){background:#fcfdff}tbody tr:hover{background:#f1f5f9}
-@media print{body{background:#fff}.bar{display:none}.page{padding:0;max-width:none}h2{break-after:avoid}}
+@page{size:A4;margin:12mm}
+@media print{html,body{background:#fff}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.page{padding:0;max-width:none;min-height:0}header.rep,.win,.chart-panel,.ev,tr{break-inside:avoid}h2,h3{break-after:avoid}thead{display:table-header-group}}
 </style>
 </head>
 <body>
 <div class="page">
-  <div class="bar"><a class="btn" href="/">← Live site</a><a class="btn" href="/api/results.csv">Download CSV</a><button class="btn" id="print" type="button">Print</button><a class="btn p" id="pdf" href="#" aria-disabled="true" tabindex="-1">Download PDF</a></div>
+  <div class="bar"><a class="btn" href="/">← Live site</a><a class="btn" href="/api/results.csv">Download CSV</a><button class="btn" id="print" type="button">Print</button><button class="btn p" id="pdf" type="button">Download PDF</button></div>
   <div id="doc"><p class="empty">Loading results…</p></div>
 </div>
 <script src="/js/house-colors.js"></script>
-<script src="/js/report-pdf.js"></script>
 <script src="/js/report.js"></script>
 </body>
 </html>

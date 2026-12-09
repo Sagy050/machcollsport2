@@ -38,3 +38,4 @@ use the editor.
 - Roles live in `user_roles` (admin/recorder/viewer); write permissions are enforced by RLS and security-definer helpers (`has_role`, `can_record`, `event_is_open`), with UI checks only for display.
 - Public pages (standings, events, reports, guide) need no login; only `/admin` sits under `_authenticated`.
 - Admin account creation uses a `createServerFn` that verifies the admin role before loading the service-role client.
+- Report PDF export prints the existing report DOM with its print stylesheet; never maintain a separate PDF renderer that can drift from the visible report.

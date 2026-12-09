@@ -11,61 +11,10 @@
       return 'Leg ' + m.leg + ': ' + esc(m.name) + (split ? ' · ' + (split.splitMs / 1000).toFixed(2) + 's' : '');
     }).join(' · ') + '</small>';
   };
-  var doc = document.getElementById('doc'), pdfButton = document.getElementById('pdf'), last = null, state = null;
-  var pdfPreparingState = null, pdfPreparedState = null, pdfPreparationError = null, pdfUrl = null;
-  function setPdfPending(text) {
-    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
-    pdfUrl = null;
-    pdfButton.removeAttribute('href');
-    pdfButton.removeAttribute('download');
-    pdfButton.setAttribute('aria-disabled', 'true');
-    pdfButton.tabIndex = -1;
-    pdfButton.textContent = text;
-  }
-  function preparePdf() {
-    if (!state || pdfPreparingState === state || pdfPreparedState === state) return;
-    var requestedState = state;
-    pdfPreparingState = requestedState;
-    pdfPreparationError = null;
-    setPdfPending('Preparing PDF…');
-    window.SportsDayReportPdf.prepare(requestedState).then(function () {
-      if (state === requestedState) {
-        var link = window.SportsDayReportPdf.createDownloadLink(requestedState);
-        pdfPreparedState = requestedState;
-        pdfPreparationError = null;
-        pdfUrl = link.url;
-        pdfButton.href = link.url;
-        pdfButton.download = link.filename;
-        pdfButton.removeAttribute('aria-disabled');
-        pdfButton.tabIndex = 0;
-        pdfButton.textContent = 'Download PDF';
-      }
-    }).catch(function (error) {
-      if (state === requestedState) {
-        pdfPreparationError = error;
-        console.error('Could not prepare results PDF fonts', error);
-      }
-    }).finally(function () {
-      if (pdfPreparingState !== requestedState) return;
-      pdfPreparingState = null;
-      if (state !== requestedState) {
-        preparePdf();
-        return;
-      }
-      if (pdfPreparationError) {
-        pdfButton.href = '#retry';
-        pdfButton.removeAttribute('aria-disabled');
-        pdfButton.tabIndex = 0;
-        pdfButton.textContent = 'Retry PDF preparation';
-      }
-    });
-  }
-  document.getElementById('print').addEventListener('click', function () { window.print(); });
-  pdfButton.addEventListener('click', function (event) {
-    if (state && pdfPreparedState === state) return;
-    event.preventDefault();
-    if (state) preparePdf();
-  });
+  var doc = document.getElementById('doc'), last = null, state = null;
+  function printReport() { window.print(); }
+  document.getElementById('print').addEventListener('click', printReport);
+  document.getElementById('pdf').addEventListener('click', printReport);
 
   function render(s) {
     var houseColor = window.SportsDayHousePalette.color;
@@ -146,7 +95,7 @@
       '<footer>Generated ' + esc(new Date(s.generatedAt).toLocaleString()) + ' · Machabeng College Computer Science CAS project</footer>';
   }
   function load() {
-    fetch('/api/state', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (s) { if (!last || s.v !== last) { last = s.v; state = s; render(s); preparePdf(); } }).catch(function () { /* keep what is shown */ });
+    fetch('/api/state', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (s) { if (!last || s.v !== last) { last = s.v; state = s; render(s); } }).catch(function () { /* keep what is shown */ });
   }
   load(); setInterval(function () { if (!matchMedia('print').matches) load(); }, 20000);
 })();
