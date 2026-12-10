@@ -8,6 +8,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { HttpError, bad, str, int, oneOf, csvRow } from "@/lib/sportsday/util";
 import * as S from "@/lib/sportsday/scoring";
+import { hasSeasonResults, seasonState } from "@/lib/sportsday/seasons";
+import type { RawData } from "@/lib/sportsday/report";
 import {
   computeState,
   resultsCsv,
@@ -172,7 +174,8 @@ async function getHouse(id: unknown): Promise<HouseRow> {
 }
 
 export async function updateSettings(actor: Actor, b: Body) {
-  const next = { ...(await getSettings()) };
+  const previous = await getSettings();
+  const next = { ...previous };
   if (b.title !== undefined)
     next.title = str(b.title, { field: "Title", required: true, max: 120 });
   if (b.venue !== undefined) next.venue = str(b.venue, { field: "Venue", max: 120 });
@@ -205,6 +208,11 @@ export async function updateSettings(actor: Actor, b: Body) {
     }
     if (new Set(houses.map((h) => h.name.toLowerCase())).size !== houses.length)
       throw bad("House names must be different");
+  }
+  if (next.date.slice(0, 4) !== previous.date.slice(0, 4)) {
+    const raw = await backupData();
+    if (hasSeasonResults(raw))
+      throw bad("Save a backup and reset results before changing the year. Past seasons remain in the report's Year menu.");
   }
   await saveSettings(next);
   if (houses) {
@@ -272,6 +280,7 @@ export async function setFinalised(actor: Actor, finalised: boolean, force?: boo
     );
   }
   await audit(actor, finalised ? "day.finalise" : "day.reopen", { open });
+  if (finalised) await archiveSeason();
   return s;
 }
 
@@ -1498,16 +1507,67 @@ export async function reopenEvent(actor: Actor, eventId: number) {
 }
 
 // ---- reset, backup, export -----------------------------------------------------------------------
+/** Season copies are independent of live tables and are never cleared by a reset. */
+export async function archiveSeason() {
+  const raw = await backupData();
+  if (!hasSeasonResults(raw)) return;
+  const label = `season-${raw.settings.date.slice(0, 4)}-final-results`;
+  const existing = await q<{ id: number } | null>(db().from("backups")
+    .select("id").eq("label", label).limit(1).maybeSingle());
+  if (existing) return;
+  await q(db().from("backups").insert({ created_at: now(), label, data: raw }));
+}
+
+export async function listSeasons() {
+  const rows = await q<{ id: number; label: string; created_at: number }[]>(
+    db().from("backups").select("id,label,created_at")
+      .like("label", "season-%-final-results").order("created_at", { ascending: false }),
+  );
+  const years = new Map<string, { year: string; savedAt: number }>();
+  for (const row of rows) {
+    const year = /^season-(\d{4})-final-results$/.exec(row.label)?.[1];
+    if (year && !years.has(year)) years.set(year, { year, savedAt: row.created_at });
+  }
+  return [...years.values()].sort((a, b) => b.year.localeCompare(a.year));
+}
+
+export async function archivedState(year: string) {
+  if (!/^\d{4}$/.test(year)) throw new HttpError(400, "Choose a valid year");
+  const row = await q<{ data: RawData; created_at: number } | null>(
+    db().from("backups").select("data,created_at")
+      .eq("label", `season-${year}-final-results`)
+      .order("created_at", { ascending: false }).limit(1).maybeSingle(),
+  );
+  if (!row) throw new HttpError(404, "No saved results for this year");
+  // Backup relay members store IDs; resolve display names from that year's roster.
+  const raw = row.data;
+  const photoUrls = await signedMediaUrls(ATHLETE_PHOTO_BUCKET, raw.athletes
+    .filter((athlete) => athlete.photo_consent === "granted").map((athlete) => athlete.photo_path));
+  raw.athletes = raw.athletes.map((athlete) => ({ ...athlete,
+    photo_url: athlete.photo_consent === "granted" && athlete.photo_path
+      ? photoUrls.get(athlete.photo_path) || null : null,
+  }));
+  raw.relayMembers = (raw.relayMembers || []).map((member) => {
+    const athlete = raw.athletes.find((a) => a.id === member.athlete_id);
+    return { ...member, bib: athlete?.bib || "", full_name: athlete?.full_name || "", house_id: athlete?.house_id || 0 };
+  });
+  return seasonState(raw, row.created_at);
+}
+
+export async function archivedCsv(year: string) {
+  return resultsCsv(await archivedState(year));
+}
+
 export async function backupData() {
   const [settings, houses, athletes, events, entries, relayMembers, relaySplits] =
     await Promise.all([
       getSettings(),
       listHouses(),
-      selectAll("athletes", "*"),
-      selectAll("sd_events", "*"),
-      selectAll("sd_entries", "*"),
-      selectAll("relay_members", "*", undefined, ["entry_id", "leg"]),
-      selectAll("relay_splits", "*", undefined, ["entry_id", "leg"]),
+      selectAll<AthleteRow>("athletes", "*"),
+      selectAll<EventRow>("sd_events", "*"),
+      selectAll<EntryRow>("sd_entries", "*"),
+      selectAll<NonNullable<RawData["relayMembers"]>[number]>("relay_members", "*", undefined, ["entry_id", "leg"]),
+      selectAll<NonNullable<RawData["relaySplits"]>[number]>("relay_splits", "*", undefined, ["entry_id", "leg"]),
     ]);
   return {
     app: "machabeng-sports-day",
@@ -1536,6 +1596,7 @@ export async function reset(actor: Actor, scope: unknown) {
     countOf(db().from("relay_splits").select("entry_id", { count: "exact", head: true })),
   ]);
   const n = results + relayResults;
+  await archiveSeason();
   // Always keep a safety copy first.
   const label = `before-reset-${new Date().toISOString().replace(/[:.]/g, "-")}`;
   await q(
@@ -1605,7 +1666,7 @@ export async function athletesCsv() {
 
 // ---- state snapshots (cached per data version, per server instance) ------------------------------
 async function loadRaw() {
-  const [settings, houses, events, entries, athletes, staff] = await Promise.all([
+  const [settings, houses, events, entries, athletes, staff, relayMembers, relaySplits] = await Promise.all([
     getSettings(),
     listHouses(),
     selectAll<EventRow>("sd_events", "*"),
@@ -1614,6 +1675,8 @@ async function loadRaw() {
     q<{ staff_no: number; display_name: string | null }[]>(
       db().from("profiles").select("staff_no,display_name"),
     ),
+    selectAll<NonNullable<RawData["relayMembers"]>[number]>("relay_members", "*", undefined, ["entry_id", "leg"]),
+    selectAll<NonNullable<RawData["relaySplits"]>[number]>("relay_splits", "*", undefined, ["entry_id", "leg"]),
   ]);
   const names = new Map(staff.map((s) => [s.staff_no, s.display_name]));
   const photoUrls = await signedMediaUrls(
@@ -1631,7 +1694,11 @@ async function loadRaw() {
   }));
   for (const e of entries)
     e.by_name = e.updated_by === null ? null : names.get(e.updated_by) || null;
-  return { settings, houses, events, entries, athletes: publicAthletes };
+  const members = relayMembers.map((member) => {
+    const athlete = athletes.find((a) => a.id === member.athlete_id);
+    return { ...member, bib: athlete?.bib || "", full_name: athlete?.full_name || "", house_id: athlete?.house_id || 0 };
+  });
+  return { settings, houses, events, entries, athletes: publicAthletes, relayMembers: members, relaySplits };
 }
 
 type Snap = { v: number; json: string; etag: string; state: ReturnType<typeof computeState> };

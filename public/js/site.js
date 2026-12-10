@@ -12,7 +12,7 @@
   function load() {
     if (inflight) { again = true; return; }
     inflight = true;
-    fetch('/api/state', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (s) {
+    fetch(window.SDSeasonUrl || '/api/state', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (s) {
       if (!state || s.v !== state.v) { state = s; render(); }
       setConn(true);
     }).catch(function () { setConn(false); }).then(function () { inflight = false; if (again) { again = false; load(); } });

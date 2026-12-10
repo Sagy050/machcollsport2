@@ -96,7 +96,7 @@
       '<footer>Generated ' + esc(new Date(s.generatedAt).toLocaleString()) + ' · Machabeng College Computer Science CAS project</footer>';
   }
   function load() {
-    fetch('/api/state', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (s) { if (!last || s.v !== last) { last = s.v; state = s; render(s); } }).catch(function () { /* keep what is shown */ });
+    fetch(window.SDSeasonUrl || '/api/state', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw Error(); return r.json(); }).then(function (s) { if (!last || s.v !== last) { last = s.v; state = s; render(s); } }).catch(function () { if (!state) doc.innerHTML = '<p class="empty">Results could not be loaded. Please check the selected year and reload.</p>'; });
   }
   load(); setInterval(function () { if (!matchMedia('print').matches) load(); }, 20000);
 })();

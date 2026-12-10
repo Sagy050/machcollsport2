@@ -39,3 +39,4 @@ use the editor.
 - Public pages (standings, events, reports, guide) need no login; only `/admin` sits under `_authenticated`.
 - Admin account creation uses a `createServerFn` that verifies the admin role before loading the service-role client.
 - Report PDF export prints the existing report DOM with its print stylesheet; never maintain a separate PDF renderer that can drift from the visible report.
+- Preserve seasons as named raw snapshots in the server-only backups table; public year views compute only the existing public state from the snapshot's own settings, roster and houses, never exposing raw backups. Reset saves a season once and never changes existing archives; changing the year requires cleared live results.

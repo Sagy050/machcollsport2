@@ -109,7 +109,11 @@ function decodeJpeg(data: unknown) {
   return bytes;
 }
 
-route("GET", "/api/state", "public", ({ request }) => sendSnapshot(request, "public"));
+route("GET", "/api/state", "public", ({ request, url }) => {
+  const year = url.searchParams.get("year");
+  return year ? store.archivedState(year).then((state) => json(state)) : sendSnapshot(request, "public");
+});
+route("GET", "/api/seasons", "public", async () => json({ seasons: await store.listSeasons() }));
 route("GET", "/api/chat/status", "public", async ({ request }) => {
   const deviceId = request.headers.get("x-machcoll-device");
   const ip = clientIp(request);
@@ -156,9 +160,10 @@ route("POST", "/api/chat", "public", async ({ request, body }) => {
   });
 });
 route("GET", "/api/ads", "public", async () => json({ ads: await store.listAds(true) }));
-route("GET", "/api/results.csv", "public", async () =>
-  csv(await store.csvOf("public"), "sports-day-results.csv"),
-);
+route("GET", "/api/results.csv", "public", async ({ url }) => {
+  const year = url.searchParams.get("year");
+  return csv(year ? await store.archivedCsv(year) : await store.csvOf("public"), "sports-day-results.csv");
+});
 route("GET", "/api/time", "public", () => json({ now: Date.now() }));
 route("GET", "/api/me", "public", ({ user }) =>
   json({

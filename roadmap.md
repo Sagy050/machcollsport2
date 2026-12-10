@@ -4,3 +4,9 @@
 - [x] Align staff screens with the landing page colours and fonts.
 - [x] Preserve existing results, scoring and staff permissions.
 - [x] Check signed-in screens at desktop and phone sizes; resolve current page errors.
+
+# Restore and preserve yearly results
+- [x] Restore the 2026 results from the verified safety copy.
+- [x] Add saved-year reports and yearly house comparisons.
+- [x] Preserve a season before resetting results; prevent relabelling recorded results into another year.
+- [x] Verify restored counts, reports, year selection and tests.

@@ -73,15 +73,18 @@ table{width:100%;border-collapse:collapse;margin-bottom:6px;background:#fff;bord
 footer{margin-top:30px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:10px}
 tbody tr:nth-child(even){background:#fcfdff}tbody tr:hover{background:#f1f5f9}
 @page{size:A4;margin:12mm}
-@media print{html,body{background:#fff}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.page{padding:0;max-width:none;min-height:0}header.rep,.win,.chart-panel,.ev,tr{break-inside:avoid}h2,h3{break-after:avoid}thead{display:table-header-group}}
+.season-tools{margin:12px 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}.season-tools select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;max-width:100%}.season-tools summary{cursor:pointer;font-weight:700;padding:12px 0}.season-tools p{color:var(--mute);font-size:13px}
+@media print{html,body{background:#fff}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar,.season-tools{display:none}.page{padding:0;max-width:none;min-height:0}header.rep,.win,.chart-panel,.ev,tr{break-inside:avoid}h2,h3{break-after:avoid}thead{display:table-header-group}}
 </style>
 </head>
 <body>
 <div class="page">
   <div class="bar"><a class="btn" href="/">← Live site</a><a class="btn" href="/api/results.csv">Download CSV</a><button class="btn" id="print" type="button">Print</button><button class="btn p" id="pdf" type="button">Download PDF</button></div>
+  <section class="season-tools"><label for="season-year">Year </label><select id="season-year"><option value="">Current results</option></select><details><summary>Compare years</summary><div id="season-comparison">Loading saved years…</div></details></section>
   <div id="doc"><p class="empty">Loading results…</p></div>
 </div>
 <script src="/js/house-colors.js"></script>
+<script src="/js/seasons.js"></script>
 <script src="/js/report.js"></script>
 </body>
 </html>
