@@ -316,3 +316,84 @@ h1,h2,h3,nav b,.card .nm,.standing-head .name,.sub,.win b{font-family:"Big Shoul
 .machcoll-status{margin:0;padding:0 16px 12px;background:#fff;color:#64748b;font:500 11px/1.4 Figtree,system-ui,sans-serif}
 @media(max-width:520px){.machcoll-dialog{inset:auto 10px calc(78px + env(safe-area-inset-bottom)) 10px;width:auto;max-height:calc(100dvh - 112px);border-radius:18px}.machcoll-messages{max-height:calc(100dvh - 285px);min-height:150px}.machcoll-open{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.machcoll-open{transition:none}}
+
+/* Phone presentation shared by the landing page, scoreboard and marketplace. */
+@media(max-width:700px){
+  html{scroll-padding-top:132px}
+  nav{flex-wrap:wrap;gap:8px;padding:10px 16px 8px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  nav .brand{min-width:0;width:100%}
+  nav b{display:flex;align-items:center;font-size:21px;white-space:normal}
+  nav b small{display:none}
+  nav .logo{width:30px;height:30px;flex:none;margin-right:8px}
+  nav .links{width:100%;min-width:0;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 4px;scrollbar-width:thin}
+  nav .links a:not(.btn){display:block;flex:none;padding:10px 8px;white-space:nowrap;font-size:14px}
+  nav .links .btn{flex:none;min-height:42px;padding:10px 14px;font-size:14px;white-space:nowrap}
+  nav .conn{flex:none}
+  nav .conn span{display:none}
+  .land .links .onh,.home .links .onl{display:none!important}
+  .stale{top:112px}
+  .hero{min-height:100svh;flex-direction:column;align-items:stretch;justify-content:center}
+  .hero .copy{width:100%;max-width:100%;padding:150px 16px 88px;transform:none}
+  .hero h1{font-size:clamp(36px,10vw,56px);white-space:normal;overflow-wrap:break-word}
+  .hero p{font-size:17px;line-height:1.55;max-width:100%}
+  .hero .pill{max-width:100%;font-size:12px;line-height:1.5;padding:7px 12px}
+  .pill i{flex:none}
+  .hs{gap:7px}
+  .hs b{font-size:14px;padding:4px 12px}
+  .hero .cta{gap:10px}
+  .hero .cta .btn{min-height:44px;padding:12px 16px}
+  #hometop{justify-content:flex-start}
+  #hometop .copy{padding-bottom:28px}
+  .hud{position:relative;left:auto;right:auto;bottom:auto;margin:0 16px 88px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hud .card{min-width:0;padding:12px 10px;gap:8px;grid-template-areas:"name name" "status score" "medals medals" "progress progress"}
+  .hud .card .pt{justify-self:end}
+  section{max-width:calc(100% - 24px);margin:48px 12px;padding:24px 16px;border-radius:18px}
+  #signin{margin:48px 12px 88px}
+  section h2{font-size:clamp(32px,9vw,48px);overflow-wrap:break-word}
+  .panel{min-width:0;padding:16px 12px}
+  .board,.grid,.tl{grid-template-columns:minmax(0,1fr);gap:14px}
+  .lead{margin-bottom:22px;font-size:16px}
+  .banner{gap:10px;padding:14px 12px}
+  .banner>div{min-width:0;flex:1}
+  .banner b{font-size:28px;overflow-wrap:break-word}
+  .prog{flex-wrap:wrap;gap:8px;font-size:12px}
+  .bar2{flex-basis:100%}
+  #events>.panel{padding:4px 12px!important}
+  .evwrap .ev{grid-template-columns:48px minmax(0,1fr);gap:8px;padding:14px 0}
+  .evwrap .ev.no-time{grid-template-columns:minmax(0,1fr) auto}
+  .ev:not(.no-time)>.stt{grid-column:2;justify-self:start}
+  .ev .en{min-width:0;font-size:16px;line-height:1.35;overflow-wrap:break-word}
+  .ev .tm{font-size:21px}
+  .stt{max-width:132px;padding:5px 8px;font-size:12px}
+  .evres{overflow-x:auto;overscroll-behavior-x:contain}
+  .evres table{font-size:12px;table-layout:fixed}
+  .evres td,.evres th{padding:8px 4px;overflow-wrap:break-word}
+  .evres th:first-child{width:32px}
+  .evres .pos{font-size:18px;width:32px}
+  .result-athlete-photo{width:44px;height:44px;border-radius:10px;margin-right:6px}
+  .feed li{align-items:flex-start;font-size:14px}
+  .feed li>span:last-child{min-width:0;overflow-wrap:break-word}
+  .feed{overflow-y:auto;max-height:380px}
+  #ptab{font-size:14px;table-layout:fixed}
+  #ptab th{font-size:12px}
+  #ptab td,#ptab th{padding:9px 4px;overflow-wrap:break-word}
+  #ptab th:first-child,#ptab th:nth-child(2){width:23%}
+  .linkrow{gap:10px}
+  .linkrow .btn{flex:1 1 100%;min-height:44px;text-align:center}
+  footer{padding:28px 16px 88px;font-size:13px;overflow-wrap:break-word}
+  .marketplace-main{padding:144px 12px 40px}
+  .marketplace-section{max-width:100%;margin:0;padding:16px}
+  .marketplace-filters{grid-template-columns:minmax(0,1fr)}
+  .marketplace-grid{grid-template-columns:minmax(0,1fr)}
+  .marketplace-detail{grid-template-columns:92px minmax(0,1fr);overflow-wrap:anywhere}
+  .marketplace-card-copy{padding:16px}
+  .marketplace-actions .btn{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+  input,select,.machcoll-form textarea{font-size:16px}
+  .machcoll-open{width:54px;height:54px;justify-content:center;gap:0;padding:8px}
+  .machcoll-open>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .machcoll-dialog{max-height:calc(100dvh - 100px);display:flex;flex-direction:column}
+  .machcoll-dialog:not([open]){display:none}
+  .machcoll-header,.machcoll-form,.machcoll-status{flex:none}
+  .machcoll-messages{min-height:0;flex:1;max-height:calc(100dvh - 300px)}
+  .machcoll-close{min-width:44px;min-height:44px}
+}

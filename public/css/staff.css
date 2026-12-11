@@ -2918,3 +2918,69 @@ body:has(#login:not([hidden])) { display: block; background: var(--page); }
   .dock { flex-wrap: wrap; }
 }
 @media (max-width: 380px) { .quick-nav-link { flex-direction: column; gap: 2px; font-size: 12px; } .brand b { max-width: 120px; } }
+
+/* Keep phone content inside the viewport; wide data scrolls within its table. */
+@media (max-width: 760px) {
+  .top { padding: 0; }
+  .top-inner { min-height: calc(64px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 12px 0; overflow: visible; gap: 8px; }
+  .top-inner > .brand { min-width: 0; flex: 1 1 0; }
+  .brand-copy { min-width: 0; }
+  .brand b { max-width: none; white-space: normal; overflow: visible; line-height: 1.25; }
+  .header-actions, .header-tools { flex: none; gap: 6px; }
+  .profile-menu summary, .public-link { min-width: 44px; min-height: 44px; }
+  .profile-dropdown { right: 0; max-width: calc(100vw - 24px); }
+  .quick-nav { top: calc(64px + env(safe-area-inset-top, 0px)); }
+  .quick-nav-menu { min-width: 0; padding: 6px 8px; }
+  .quick-nav-link { min-width: 0; flex: 1 1 0; flex-direction: column; gap: 3px; padding: 6px 3px; font-size: 12px; }
+  #view { width: 100%; min-width: 0; padding: 20px 12px calc(112px + env(safe-area-inset-bottom, 0px)); }
+  #view > *, .setup-content, .setup-content > *, .card, .tw { min-width: 0; max-width: 100%; }
+  .setup-command-center .setup-step { min-width: 0; padding: 8px 4px; font-size: 12px; gap: 4px; }
+  .setup-command-center .setup-intro h1 { font-size: 30px; }
+  .setup-intro, .roster-table-heading, .command-heading { flex-wrap: wrap; gap: 12px; }
+  .setup-intro h1, .ehead h2, .programme-heading h1 { overflow-wrap: break-word; }
+  .roster-table-actions { width: 100%; justify-content: flex-start; }
+  .roster-filters .chips, .chips, .heats, .selection-row { flex-wrap: wrap; }
+  .tw { overflow-x: auto; overscroll-behavior-x: contain; }
+  .tw table { min-width: 540px; }
+  .roster-table-wrap table { min-width: 960px; }
+  input, select, textarea { min-width: 0; font-size: 16px; }
+  .event-search input, .roster-search input, .schedule-time input, .custom-event-row input, .custom-event-row select { font-size: 16px; }
+  .formrow { grid-template-columns: minmax(0, 1fr); }
+  .row { flex-wrap: wrap; }
+  .row > *, .grow { min-width: 0; }
+  .record-toolbar, .filter-tabs, .event-search { max-width: 100%; min-width: 0; }
+  .filter-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .filter-tabs button { min-width: 0; padding: 8px 4px; min-height: 44px; }
+  .events-grid, .home-board > .events-grid { grid-template-columns: minmax(0, 1fr); }
+  .ehead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .ehead > .grow { grid-column: 1 / -1; grid-row: 2; }
+  .ehead > .pill { grid-column: 1; grid-row: 3; justify-self: start; }
+  .ehead > button { grid-column: 2; grid-row: 1; }
+  .ehead > a { justify-self: start; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tilew, .tile { min-width: 0; }
+  .tile { padding: 14px 10px; }
+  .tile .nm { font-size: 14px; }
+  .more { width: 40px; height: 40px; }
+  .ord { padding: 10px; grid-template-columns: 26px minmax(0, 1fr) auto; }
+  .ord > span:nth-child(2) { overflow-wrap: anywhere; }
+  .ord .btns { grid-column: 2 / -1; }
+  .ord .btns button { width: 44px; height: 44px; }
+  .dock { flex-wrap: nowrap; gap: 8px; }
+  .dock .btn { min-width: 0; padding: 10px 8px; font-size: 13px; }
+  .programme-card, .programme-card.no-time { grid-template-columns: minmax(0, 1fr) auto; }
+  .programme-time { grid-column: 1 / -1; }
+  .programme-card .schedule-actions, .programme-card.no-time .schedule-actions { grid-column: 1 / -1; flex-wrap: wrap; justify-content: flex-start; }
+  .programme-card .schedule-copy { min-width: 0; }
+  .programme-card .schedule-copy > b { white-space: normal; overflow: visible; }
+  .schedule-actions .btn { min-height: 44px; }
+  #login:not([hidden]) { padding: 32px 20px; }
+  .logincard { padding: 0; gap: 16px; }
+  .login-heading h1 { font-size: 30px; }
+  dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); margin: auto; border-radius: 16px; }
+  dialog .dh { padding: 16px 16px 8px; }
+  dialog .db { min-width: 0; max-height: calc(100dvh - 100px); padding: 8px 16px 20px; }
+  dialog .dh h3 { overflow-wrap: anywhere; }
+  #toast { width: calc(100% - 24px); }
+  #toast div { max-width: 100%; overflow-wrap: anywhere; }
+}

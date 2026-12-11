@@ -10,3 +10,8 @@
 - [x] Add saved-year reports and yearly house comparisons.
 - [x] Preserve a season before resetting results; prevent relabelling recorded results into another year.
 - [x] Verify restored counts, reports, year selection and tests.
+
+# Phone layouts (report unchanged)
+- [ ] Fix landing, public sections, marketplace and assistant phone layouts.
+- [ ] Fix staff navigation, recording, schedule and admin phone layouts.
+- [ ] Check narrow and standard phones plus desktop presentation.
