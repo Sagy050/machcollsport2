@@ -350,6 +350,7 @@ h1,h2,h3,nav b,.card .nm,.standing-head .name,.sub,.win b{font-family:"Big Shoul
   section{max-width:calc(100% - 24px);margin:48px 12px;padding:24px 16px;border-radius:18px}
   #signin{margin:48px 12px 88px}
   section h2{font-size:clamp(32px,9vw,48px);overflow-wrap:break-word}
+  #homev .rv{opacity:1;transform:none}
   .panel{min-width:0;padding:16px 12px}
   .board,.grid,.tl{grid-template-columns:minmax(0,1fr);gap:14px}
   .lead{margin-bottom:22px;font-size:16px}
@@ -368,7 +369,7 @@ h1,h2,h3,nav b,.card .nm,.standing-head .name,.sub,.win b{font-family:"Big Shoul
   .evres{overflow-x:auto;overscroll-behavior-x:contain}
   .evres table{font-size:12px;table-layout:fixed}
   .evres td,.evres th{padding:8px 4px;overflow-wrap:break-word}
-  .evres th:first-child{width:32px}
+  .evres th:first-child{width:40px;white-space:nowrap}
   .evres .pos{font-size:18px;width:32px}
   .result-athlete-photo{width:44px;height:44px;border-radius:10px;margin-right:6px}
   .feed li{align-items:flex-start;font-size:14px}

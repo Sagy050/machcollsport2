@@ -12,6 +12,6 @@
 - [x] Verify restored counts, reports, year selection and tests.
 
 # Phone layouts (report unchanged)
-- [ ] Fix landing, public sections, marketplace and assistant phone layouts.
-- [ ] Fix staff navigation, recording, schedule and admin phone layouts.
-- [ ] Check narrow and standard phones plus desktop presentation.
+- [x] Fix landing, public sections, marketplace and assistant phone layouts.
+- [x] Fix staff navigation, recording, schedule and admin phone layouts.
+- [x] Check 320px, 384px and 430px phones plus desktop; staff presentation checked using display-only fixtures.

@@ -215,7 +215,8 @@
     var h = location.hash.slice(1), home = HID.indexOf(h) > -1;
     document.body.className = home ? 'home' : 'land'; lv.hidden = home; hv.hidden = !home; if (!home && window.sdIntro) window.sdIntro();
     var el = home ? $(h === 'home' ? 'hometop' : h) : null;
-    scrollTo({ top: el ? el.getBoundingClientRect().top + scrollY - (h === 'home' ? 0 : 70) : 0, behavior: 'instant' });
+    var offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 70;
+    scrollTo({ top: el ? el.getBoundingClientRect().top + scrollY - (h === 'home' ? 0 : offset) : 0, behavior: 'instant' });
   }
   addEventListener('hashchange', route); route();
 })();
