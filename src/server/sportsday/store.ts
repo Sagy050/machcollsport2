@@ -889,7 +889,7 @@ export async function listAds(activeOnly = false) {
   const { data, error } = await query;
   if (error) {
     if (error.code === "42P01" || error.code === "PGRST205") {
-      throw new HttpError(503, "The ads database is not set up. Apply migration 0009, then retry.");
+      throw new HttpError(503, "Ads are temporarily unavailable. Please retry.");
     }
     throw dbError(error);
   }

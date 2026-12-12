@@ -43,11 +43,14 @@
 
   search.addEventListener('input', render);
   clubFilter.addEventListener('change', render);
-  fetch('/api/ads', { cache: 'no-store' }).then(function (response) {
+  function loadAds() {
+    list.innerHTML = '<p class="marketplace-state" role="status">Loading ads…</p>';
+    return fetch('/api/ads', { cache: 'no-store' }).then(function (response) {
     if (!response.ok) throw new Error('Ads could not be loaded. Please try again later.');
     return response.json();
   }).then(function (result) {
     ads = Array.isArray(result.ads) ? result.ads : [];
+    clubFilter.innerHTML = '<option value="">All clubs</option>';
     var clubs = Array.from(new Set(ads.map(function (ad) { return ad.club_name; }))).sort();
     clubs.forEach(function (club) {
       var option = document.createElement('option');
@@ -56,7 +59,10 @@
       clubFilter.appendChild(option);
     });
     render();
-  }).catch(function (error) {
-    list.innerHTML = '<div class="marketplace-state" role="alert">' + esc(error.message || 'Ads could not be loaded. Please try again later.') + '</div>';
+  }).catch(function () {
+    list.innerHTML = '<div class="marketplace-state" role="alert"><b>Could not load ads</b><span>Check your connection, then try again.</span><button class="btn ghost" type="button" id="ad-retry">Retry</button></div>';
+    document.getElementById('ad-retry').addEventListener('click', loadAds);
   });
+  }
+  loadAds();
 })();

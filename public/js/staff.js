@@ -476,7 +476,7 @@
     }, function (error) {
       ADS_ERROR = error && error.status === 503 ? error.message
         : error && error.network ? 'No connection. Check your connection, then retry.'
-          : error && error.status >= 500 ? 'Server error loading ads. Confirm database migration 0009 has been applied, then retry.'
+          : error && error.status >= 500 ? 'Ads are temporarily unavailable. Please retry.'
             : error && error.message ? error.message : 'Could not load ads.';
       fail(error);
     }).then(function () {

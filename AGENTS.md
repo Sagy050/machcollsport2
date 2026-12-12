@@ -33,6 +33,7 @@ use the editor.
 
 - Staff presentation keeps the existing action hooks and API contracts; place optional setup tools in native disclosures and use persistent section navigation, so simplification does not change scoring, recording or permissions.
 - Phone layout overrides belong in the shared public/staff stylesheets; contain wide staff tables locally and keep navigation reachable without changing data or recording actions.
+- Club ads remain server-managed with private image storage; public browsing returns only active listings, while admin actions retain the existing role checks.
 
 - Points, standings and awards are computed client-side from `src/lib/scoring.ts` (pure, unit-tested) using the shared points table — so changing the table recalculates every total consistently; never store per-result points.
 - One app-wide realtime subscription (`useRealtimeSync` in `__root.tsx`) invalidates the events/results/points queries — avoid per-page subscriptions to keep connections low.

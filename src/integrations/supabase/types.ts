@@ -14,6 +14,58 @@ export type Database = {
   }
   public: {
     Tables: {
+      ads: {
+        Row: {
+          club_name: string
+          created_at: number
+          description: string
+          id: number
+          image_path: string | null
+          is_active: boolean
+          location: string
+          phone: string
+          price: string
+          representative_name: string
+          selling_when: string
+          title: string
+          updated_at: number
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          club_name: string
+          created_at: number
+          description?: string
+          id?: number
+          image_path?: string | null
+          is_active?: boolean
+          location?: string
+          phone: string
+          price?: string
+          representative_name: string
+          selling_when?: string
+          title: string
+          updated_at: number
+          whatsapp?: string
+        }
+        Update: {
+          club_name?: string
+          created_at?: number
+          description?: string
+          id?: number
+          image_path?: string | null
+          is_active?: boolean
+          location?: string
+          phone?: string
+          price?: string
+          representative_name?: string
+          selling_when?: string
+          title?: string
+          updated_at?: number
+          whatsapp?: string
+        }
+        Relationships: []
+      }
       app_settings: {
         Row: {
           key: string

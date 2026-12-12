@@ -71,6 +71,13 @@
       "when": 1796822011749,
       "tag": "0009_protect_machcoll_daily_usage",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797053453453,
+      "tag": "0010_create_club_ads",
+      "breakpoints": true
     }
   ]
 }
